@@ -25,4 +25,6 @@ Removes a pool.
 * Remove pool from wishlist on download
 Removes the pool from the wishlist when it gets downloaded. This option is enabled/disabled when the form is created, based on the settings.
 
+Much like the Tag Filter form, this form supports "apply", "save", and "revert/close". Apply and save will be enabled when the wishlist is modified, and if "revert" is used, it will undo any modifications. The wishlist is not actually saved to the file until apply or save are used.
+
 There's not much else information required to understand the wishlist.
