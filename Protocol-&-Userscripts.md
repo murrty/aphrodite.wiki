@@ -40,3 +40,14 @@ Each pool display page includes the following options (located right below the d
 * add to wishlist
 * show wishlist
 * pool settings
+
+### Viewing wiki page (specifically, tag pages)
+This was added as a way to add specific tags to the tag filter without having to manually add them. By viewing the tag in the wiki, you will get the following options:
+
+* add to graylist
+* add to blacklist
+* add to never download
+* add to undesired
+* show filters
+
+Currently, **all** wiki pages will display these options, due to e621 having a really weird wiki layout. It's your responsibility to use the options properly.
