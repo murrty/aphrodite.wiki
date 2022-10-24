@@ -53,7 +53,12 @@ The system supports using `wildcard` tags, which are checked using regular expre
 Disabling tags is as easy as adding a minus `-` character at the start of the tag. An example would be `this_tag_is_enabled` while `-this_tag_is_disabled`. This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists.
 
 ## Undesired tags
-The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list.
+The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list. Hardcoded undesired tags are written into the program:
+
+* `avoid_posting`
+* `conditional_dnp`
+* `sound_warning`
+* `unknown_artist_signature`
 
 Additionally, see the *schemas* page for information about the artist schema key.
 ***
