@@ -40,23 +40,19 @@ All providers that support arguments like that will have `[:<provider guid>]` on
 
 #### `g`, `-g`, `gl`, `-gl`, `graylist`, `-graylist` -> `[graylisted tags]`
 * Displays the tag filters form, with the `graylist` input in focus.
-* As of writing this page, the `graylisted tags` argument has not been implemented, and may be supported in the future.
-* The `graylisted tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with new lines being `spaced between` each other, or using extended `CRLF` characters. See the *tag filters* page for more information.
+* The optional `graylisted tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with separate tags being `spaced between` each other. See the *[tag filtering system](https://github.com/murrty/aphrodite/wiki/Tag-filtering-system)* page for more information.
 
 #### `b`, `-b`, `bl`, `-bl`, `blacklist`, `-blacklist` -> `[blacklisted tags]`
 * Displays the tag filters form, with the `blacklist` input in focus.
-* As of writing this page, the `blacklisted tags` argument has not been implemented, and may be supported in the future.
-* The `blacklisted tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with new lines being `spaced between` each other, or using extended `CRLF` characters. See the *tag filters* page for more information.
+* The optional `blacklisted tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with separate tags being `spaced between` each other. See the *[tag filtering system](https://github.com/murrty/aphrodite/wiki/Tag-filtering-system)* page for more information.
 
 #### `nd`, `-nd`, `neverdownload`, `-neverdownload`, `-never-download`, `-never-download` -> `[never download tags]`
 * Displays the tag filters form, with the `never download` input in focus.
-* As of writing this page, the `never download tags` argument has not been implemented, and may be supported in the future.
-* The `never download tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with new lines being `spaced between` each other, or using extended `CRLF` characters. See the *tag filters* page for more information.
+* The optional `never download tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with separate tags being `spaced between` each other. See the *[tag filtering system](https://github.com/murrty/aphrodite/wiki/Tag-filtering-system)* page for more information.
 
 #### `ut`, `-ut`, `undesired`, `-undesired`, `undesiredtags`, `-undesiredtags`, `undesired-tags`, `-undesired-tags` -> `[undesired tags]`
 * Displays the tag filters form, with the `undesired tags` input in focus.
-* As of writing this page, the `undesired tags` argument has not been implemented, and may be supported in the future.
-* The `undesired tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with new lines being `spaced between` each other, or using extended `CRLF` characters. See the *tag filters* page for more information.
+* The optional `undesired tags` value should be tags that get appended to the list. The value must be one argument only. If multiple tags are specified, use `"double quotes"` to add multiple tags, with separate tags being `spaced between` each other. See the *[tag filtering system](https://github.com/murrty/aphrodite/wiki/Tag-filtering-system)* page for more information.
 
 #### `c`, `-c`, `s`, `-s`, `config`, `-config`, `settings`, `-settings`, `configuration`, `-configuration`, `configuresettings`, `-configuresettings`, `configure-settings`, `-configure-settings`
 * Displays the settings form, with one of the following optional sub-arguments:
@@ -68,9 +64,6 @@ All providers that support arguments like that will have `[:<provider guid>]` on
 
 #### `pr`, `-pr`, `up`, `-up`, `protocol`, `-protocol`, `updateprotocol`, `-updateprotocol`, `installprotocol`, `-installprotocol`
 * Updates or installs the protocol to the host computers' registry.
-
-#### `schema`, `-schema`
-* Displays the settings form with the `schema` tab auto-opened.
 
 #### `ib`, `-ib`, `inkbunny`, `-inkbunny` -> `[<keywords|-keywords> <keywords>] [<artist|-artist> <artist username>] [<userfav|-userfav> <user id>]`
 * Starts an InkBunny download with passed values.
