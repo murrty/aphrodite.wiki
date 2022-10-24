@@ -60,7 +60,7 @@ As noted above, the tag filter system uses the `DanBooru` style of tagging, whic
 The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
 
 `*` -> Matches any character(s) of any length (0 - ∞)  
-`?` -> Matches any character one time, if one exists.
+`?` -> Matches any character one time, if one exists.  
 `()` -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
 
 ## Disabling tags
