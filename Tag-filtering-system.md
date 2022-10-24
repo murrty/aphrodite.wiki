@@ -10,31 +10,31 @@ BlackGraylisted (Heavier filter)
 Never Download (Heaviest filter)  
 Undesired (Not filtered, see below)
 
-* ### Clean
+### Clean
 The files with this designation are not filtered out of the main download path the user selects.
 
-* ### Graylist
+### Graylist
 The files with this designation are filtered out of the main download path. Enabling or disabling downloading graylisted files is globally controlled.
 
 If a pool download has `merge graylisted pages` enabled, any files with the graylisted designation will not be filtered out into the designation folder.
 
 If the download is an image download, it will always be filtered out into the graylisted folder.
 
-* ### Blacklist
+### Blacklist
 The files with this designation are filtered out of the main download path. Enabling or disabling downloading blacklisted files is individually enabled via the `tags` and `pools` settings.
 
 If a pool download has `merge blacklisted pages` enabled, any files with the blacklisted designation will not be filtered out into the designation folder.
 
 If the download is an image download, it will always be filtered out into the blacklisted folder.
 
-* ### BlackGraylisted
+### BlackGraylisted
 The files with this designation are caught by both the graylist and the blacklist, and are therefore filtered out of the blacklist download path.
 
 If a pool has both `merge graylisted pages` and `merge blacklisted pages` enabled, any files with the blackgraylisted designation will not be filtered out into the designation folder.
 
 If the download is an image download, it will always be filtered out into the blackgraylisted folder.
 
-* ### Never Download
+### Never Download
 The files with this designation are never downloaded.
 
 Pools have an option to download never download pages, but they will always be separated out into the never-download folder.
