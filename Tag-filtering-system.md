@@ -61,5 +61,24 @@ The undesired tags list was added as a makeshift filter for scanning `artist` ta
 * `unknown_artist_signature`
 
 Additionally, see the *schemas* page for information about the artist schema key.
+
+## Tag filtering form
+The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
+
+Near the top of each list is a label of lines with the forms' tags. When hovering over the label, it will show a pop-up with active filter information (not the forms tags, if they have been modified).
+
+Below each list is the `sort` button, which will sort the tags list alphabetically.
+
+The drop-down for the sort button includes more options for that specific list:
+#### Import  
+Imports tags into the list, with two distinct options for importing:
+    * `Insert` -> Appends tags from an existing tag filter file or text file.  
+    * `Overwrite` -> Overwrites the entire tag filter with data from an existing tag filter file or text file.
+
+#### Export  
+Exports the tag filter as a tag filter file (formatted for this application) or a standard text file with each tag separated with a new line.
+
+#### Reset  
+Resets the tag filter list, by removing all tags.
 ***
 _The tag filtering system outlined here is information about the system on version 3.0.0 and above._
