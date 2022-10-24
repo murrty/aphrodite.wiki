@@ -80,7 +80,7 @@ Below each list is the `sort` button, which will sort the tags list alphabetical
 
 The drop-down for the sort button includes more options for that specific list:
 #### Import  
-Imports tags into the list, with two distinct options for importing:
+Imports tags into the list, with two distinct options for importing:  
     * `Insert` -> Appends tags from an existing tag filter file or text file.  
     * `Overwrite` -> Overwrites the entire tag filter with data from an existing tag filter file or text file.
 
