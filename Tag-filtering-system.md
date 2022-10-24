@@ -80,5 +80,8 @@ Exports the tag filter as a tag filter file (formatted for this application) or 
 
 #### Reset  
 Resets the tag filter list, by removing all tags.
+
+## Arguments
+Tag filters that get modified through an argument while a instance of aphrodite is running will **not** update the filter used by that instance. Be sure to restart the application to re-apply the tags.
 ***
 _The tag filtering system outlined here is information about the system on version 3.0.0 and above._
