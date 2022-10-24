@@ -1,0 +1,60 @@
+The TFS (tag filtering system, aka not an actual acronym I'm going to use) is one of the more desired features of the program (in my opinion), which contains massive control over what can and can't get saved. The tag filtering system uses the `DanBooru` style of tagging, so all tags that have spaces will require `underscores_between_words`. All providers that allow tags with spaces must conform to this style, by replacing spaces with underscores.
+
+## File Designation
+The file designation is a term used by aphrodite to determine if a file has been filtered out by a specific filter. The following are known file designations:
+
+Clean (Not filtered)  
+Graylisted (Light filter)  
+Blacklisted (Heavy filter)  
+BlackGraylisted (Heavier filter)  
+Never Download (Heaviest filter)  
+Undesired (Not filtered, see below)
+
+* ### Clean
+The files with this designation are not filtered out of the main download path the user selects.
+
+* ### Graylist
+The files with this designation are filtered out of the main download path. Enabling or disabling downloading graylisted files is globally controlled.
+
+If a pool download has `merge graylisted pages` enabled, any files with the graylisted designation will not be filtered out into the designation folder.
+
+If the download is an image download, it will always be filtered out into the graylisted folder.
+
+* ### Blacklist
+The files with this designation are filtered out of the main download path. Enabling or disabling downloading blacklisted files is individually enabled via the `tags` and `pools` settings.
+
+If a pool download has `merge blacklisted pages` enabled, any files with the blacklisted designation will not be filtered out into the designation folder.
+
+If the download is an image download, it will always be filtered out into the blacklisted folder.
+
+* ### BlackGraylisted
+The files with this designation are caught by both the graylist and the blacklist, and are therefore filtered out of the blacklist download path.
+
+If a pool has both `merge graylisted pages` and `merge blacklisted pages` enabled, any files with the blackgraylisted designation will not be filtered out into the designation folder.
+
+If the download is an image download, it will always be filtered out into the blackgraylisted folder.
+
+* ### Never Download
+The files with this designation are never downloaded.
+
+Pools have an option to download never download pages, but they will always be separated out into the never-download folder.
+
+Images will always download any files that are designated as never-download, and will always be separated out into the never-download folder.
+
+## Tagging style
+As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
+
+## Wildcards and disabling tags
+The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
+
+`*` -> Matches any character(s) of any length (0 - ∞)
+`?` -> Matches any character one time, if one exists.
+
+Disabling tags is as easy as adding a minus `-` character at the start of the tag. An example would be `this_tag_is_enabled` while `-this_tag_is_disabled`. This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists.
+
+## Undesired tags
+The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list.
+
+Additionally, see the *schemas* page for information about the artist schema key.
+***
+_The tag filtering system outlined here is information about the system on version 3.0.0 and above._
