@@ -47,10 +47,10 @@ As noted above, the tag filter system uses the `DanBooru` style of tagging, whic
 ## Wildcards and disabling tags
 The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
 
-`*` -> Matches any character(s) of any length (0 - ∞)
+`*` -> Matches any character(s) of any length (0 - ∞)  
 `?` -> Matches any character one time, if one exists.
 
-Disabling tags is as easy as adding a minus `-` character at the start of the tag. An example would be `this_tag_is_enabled` while `-this_tag_is_disabled`. This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists.
+Disabling tags is as easy as adding a minus `-` character at the start of the tag. Tags that are disabled are retained within the list, but are not considered when filtering files. An example would be `this_tag_is_enabled` while `-this_tag_is_disabled`. This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
 
 ## Undesired tags
 The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list. Hardcoded undesired tags are written into the program:
