@@ -1,6 +1,6 @@
 The TFS (tag filtering system, aka not an actual acronym I'm going to use) is one of the more desired features of the program (in my opinion), which contains massive control over what can and can't get saved. The tag filtering system uses the `DanBooru` style of tagging, so all tags that have spaces will require `underscores_between_words`. All providers that allow tags with spaces must conform to this style, by replacing spaces with underscores.
 
-## File Designation
+# File Designation
 The file designation is a term used by aphrodite to determine if a file has been filtered out by a specific filter. The following are known file designations:
 
 Clean (Not filtered)  
@@ -10,38 +10,38 @@ BlackGraylisted (Heavier filter)
 Never Download (Heaviest filter)  
 Undesired (Not filtered, see below)
 
-### Clean
+## Clean
 The files with this designation are not filtered out of the main download path the user selects.
 
-### Graylist
+## Graylist
 The files with this designation are filtered out of the main download path. Enabling or disabling downloading graylisted files is globally controlled.
 
 If a pool download has `merge graylisted pages` enabled, any files with the graylisted designation will not be filtered out into the designation folder.
 
 If the download is an image download, it will always be filtered out into the graylisted folder.
 
-### Blacklist
+## Blacklist
 The files with this designation are filtered out of the main download path. Enabling or disabling downloading blacklisted files is individually enabled via the `tags` and `pools` settings.
 
 If a pool download has `merge blacklisted pages` enabled, any files with the blacklisted designation will not be filtered out into the designation folder.
 
 If the download is an image download, it will always be filtered out into the blacklisted folder.
 
-### BlackGraylisted
+## BlackGraylisted
 The files with this designation are caught by both the graylist and the blacklist, and are therefore filtered out of the blacklist download path.
 
 If a pool has both `merge graylisted pages` and `merge blacklisted pages` enabled, any files with the blackgraylisted designation will not be filtered out into the designation folder.
 
 If the download is an image download, it will always be filtered out into the blackgraylisted folder.
 
-### Never Download
+## Never Download
 The files with this designation are never downloaded.
 
 Pools have an option to download never download pages, but they will always be separated out into the never-download folder.
 
 Images will always download any files that are designated as never-download, and will always be separated out into the never-download folder.
 
-### Undesired tags
+## Undesired tags
 The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list. This list does not do any filtering for the file itself, unless an option to separate the file into the artists folder is an enabled option.
 
 Hardcoded undesired tags are written into the program:
@@ -53,17 +53,17 @@ Hardcoded undesired tags are written into the program:
 
 Additionally, see the *schemas* page for information about the artist schema key.
 
-## Tagging style
+# Tagging style
 As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
 
-## Wildcards
+# Wildcards
 The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
 
 `*` -> Matches any character(s) of any length (0 - ∞)  
 `?` -> Matches any character one time, if one exists.  
 `()` -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
 
-## Disabling tags
+# Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
 
 `this_tag_is_enabled` -> The tag will be loaded and generated if it is a wildcard.  
@@ -71,7 +71,7 @@ Disabling tags is as simple as adding a hyphen `-` character to the start of the
 
 This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
 
-## Tag filtering form
+# Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
 
 Near the top of each list is a label of lines with the forms' tags. When hovering over the label, it will show a pop-up with active filter information (not the forms tags, if they have been modified).
@@ -79,18 +79,22 @@ Near the top of each list is a label of lines with the forms' tags. When hoverin
 Below each list is the `sort` button, which will sort the tags list alphabetically.
 
 The drop-down for the sort button includes more options for that specific list:
-#### Import  
-Imports tags into the list, with two distinct options for importing:  
-    * `Insert` -> Appends tags from an existing tag filter file or text file.  
-    * `Overwrite` -> Overwrites the entire tag filter with data from an existing tag filter file or text file.
+## Import  
+Imports tags into the list, with two distinct options for importing:
 
-#### Export  
+### Insert
+Appends tags from an existing tag filter file or text file.
+
+### Overwrite
+Overwrites the entire tag filter with data from an existing tag filter file or text file.
+
+## Export  
 Exports the tag filter as a tag filter file (formatted for this application) or a standard text file with each tag separated with a new line.
 
-#### Reset  
+## Reset  
 Resets the tag filter list, by removing all tags.
 
-## Arguments
+# Arguments
 Tag filters that get modified through an argument while a instance of aphrodite is running will **not** update the filter used by that instance. Be sure to restart the application to re-apply the tags.
 ***
 _The tag filtering system outlined here is information about the system on version 3.0.0 and above._
