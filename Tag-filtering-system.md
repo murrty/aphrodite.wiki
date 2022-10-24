@@ -41,19 +41,10 @@ Pools have an option to download never download pages, but they will always be s
 
 Images will always download any files that are designated as never-download, and will always be separated out into the never-download folder.
 
-## Tagging style
-As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
+### Undesired tags
+The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list. This list does not do any filtering for the file itself, unless an option to separate the file into the artists folder is an enabled option.
 
-## Wildcards and disabling tags
-The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
-
-`*` -> Matches any character(s) of any length (0 - ∞)  
-`?` -> Matches any character one time, if one exists.
-
-Disabling tags is as easy as adding a minus `-` character at the start of the tag. Tags that are disabled are retained within the list, but are not considered when filtering files. An example would be `this_tag_is_enabled` while `-this_tag_is_disabled`. This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
-
-## Undesired tags
-The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list. Hardcoded undesired tags are written into the program:
+Hardcoded undesired tags are written into the program:
 
 * `avoid_posting`
 * `conditional_dnp`
@@ -61,6 +52,24 @@ The undesired tags list was added as a makeshift filter for scanning `artist` ta
 * `unknown_artist_signature`
 
 Additionally, see the *schemas* page for information about the artist schema key.
+
+## Tagging style
+As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
+
+## Wildcards
+The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
+
+`*` -> Matches any character(s) of any length (0 - ∞)  
+`?` -> Matches any character one time, if one exists.
+`()` -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
+
+## Disabling tags
+Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
+
+`this_tag_is_enabled` -> The tag will be loaded and generated if it is a wildcard.  
+`-this_tag_is_disabled` -> The tag will not be loaded and will not be generated if it is a wildcard.
+
+This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
 
 ## Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
