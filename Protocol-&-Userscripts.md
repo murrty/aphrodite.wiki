@@ -1,0 +1,42 @@
+aphrodite provides extended functionality for ease-of-use by providing support for a url protocol and userscript integration.
+
+## URL Protocol
+A url protocol, by design, is used by the browser to forward data to another program.
+
+## Userscript
+A userscript is a custom script that is ran on websites that do not contain said script. It is usually downloaded to a webbrowser specific add-on, such as `greasemonkey`, `tampermonkey`, and more recently, `violentmonkey`.
+
+# `aphrodite` protocol
+The `aphrodite` protocol is the global protocol used to forward data to aphrodite.
+
+# `aphrodite` userscript
+The aphrodite userscript (available within the `addons` folder of the repo) provides additional ease-of-access for aphrodite integrated into e621s website design.
+
+### Pages
+Each pagination page includes the following options (located right below the tags textbox)
+
+* download this page
+* download tag(s)\*
+* aphrodite settings
+
+_\*Download tags is only available, and usable if the tags input has data within it. It does not show up unless the page loads with a value in the tags textbox._
+
+### Viewing post
+Each post page includes the following options (located right below the tags textbox)
+
+* download image
+* download tag(s)\*
+* download pool\*\*
+* add pool to wishlist\*\*
+* aphrodite settings
+
+_\*Download tags is only available, and usable if the tags input has data within it. It does not show up unless the page loads with a value in the tags textbox._  
+_\*\*Pool options are only visible if the post is within a pool, and the pool bar is visible to the user on the page._
+
+### Viewing pool
+Each pool display page includes the following options (located right below the description of the pool, right above the pools pages)
+
+* download pool
+* add to wishlist
+* show wishlist
+* pool settings
