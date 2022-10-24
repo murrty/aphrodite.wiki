@@ -130,6 +130,9 @@ The pre-download step that saves the post infos as well as the main pool informa
 ## ICustomProvider
 Custom providers are not supported quite yet, due to concerns. I will hopefully find a way to solve those concerns, so I can remove the InkBunny and Imgur downloader from the main application and have them be their own custom provider. Until then, this section will remain as is.
 
+## IInvalidProvider
+An empty interface that is used for testing. This should be ignored, if it is visible outside of the aphrodite application.
+
 ## Tag filtering
 aphrodite will handle tag filtering for your provider, using the [tag filtering system](https://github.com/murrty/aphrodite/wiki/Tag-filtering-system).
 
