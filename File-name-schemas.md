@@ -31,9 +31,9 @@ The following characters are not allowed in the file name schema:
 While backslashes `\` and forward slashes `/` are allowed, they should not be used unless you know how pathing works on Windows.
 
 ## Conditions
-_\*This value may be different when re-downloading. See the forewarning for information._
-_\*\*This value should be considered a dynamic value. See the artist section below._
-_\*\*\*If a booru supports in-place updating of files, this value may be a dynamic value._
+_\*This value may be different when re-downloading. See the forewarning for information._  
+_\*\*This value should be considered a dynamic value. See the artist section below._  
+_\*\*\*If a booru supports in-place updating of files, this value may be a dynamic value._  
 _\*\*\*\*The value should be updated when re-downloading the pool. If it is not, it may be inconsistent._
 
 ## Artist values
