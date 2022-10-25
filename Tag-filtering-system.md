@@ -61,9 +61,11 @@ The system supports using `wildcard` tags, which are checked using regular expre
 
 `*` -> Matches any character(s) of any length (0 - ∞)  
 `?` -> Matches any character one time, if one exists.  
-`()` -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
+`()`\* -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
 
 If any characters that denote a wildcard are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
+
+_\*Wildcard tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis. To mark wildcard tags with only that quantifier, add `!()` to the start of the tag._
 
 # Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
