@@ -12,6 +12,8 @@ A userscript is a custom script that is ran on websites that do not contain said
 ## `aphrodite` userscript
 The aphrodite userscript (available from [here, direct link](https://github.com/murrty/aphrodite/raw/master/addons/aphrodite.user.js), view the [source here](https://github.com/murrty/aphrodite/blob/master/addons/aphrodite.user.js)) provides additional ease-of-access for aphrodite integrated into e621s website design.
 
+**This userscript may need priority over other userscripts or addons**. It relies on objects that could me malformed or removed by browser addons or other userscripts.
+
 ### Pages
 Each pagination page includes the following options (located right below the tags textbox)
 
