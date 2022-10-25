@@ -10,7 +10,7 @@ The `aphrodite` protocol is used by the application. Previously, `pools`, `tags`
 A userscript is a custom script that is ran on websites that do not contain said script. It is usually downloaded to a webbrowser specific add-on, such as `greasemonkey`, `tampermonkey`, and more recently, `violentmonkey`.
 
 ## `aphrodite` userscript
-The aphrodite userscript (available within the `addons` folder of the repo) provides additional ease-of-access for aphrodite integrated into e621s website design.
+The aphrodite userscript (available from [here, direct link](https://github.com/murrty/aphrodite/raw/master/addons/aphrodite.user.js), view the [source here](https://github.com/murrty/aphrodite/blob/master/addons/aphrodite.user.js)) provides additional ease-of-access for aphrodite integrated into e621s website design.
 
 ### Pages
 Each pagination page includes the following options (located right below the tags textbox)
