@@ -65,7 +65,7 @@ The system supports using `wildcard` tags, which are checked using regular expre
 
 If any characters that denote a wildcard are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
 
-_\*Wildcard tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis. To mark wildcard tags with only that quantifier, add `!()` to the start of the tag._
+_\*Wildcard tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis. To mark wildcard tags with only that quantifier, add `!()` to the front of the tag._
 
 # Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
@@ -74,6 +74,8 @@ Disabling tags is as simple as adding a hyphen `-` character to the start of the
 `-this_tag_is_disabled` -> The tag will not be loaded and will not be generated if it is a wildcard.
 
 This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
+
+If a wildcard requires a specific mark at the start of the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the specific mark, it has to be the first character of the tag.
 
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
