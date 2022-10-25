@@ -1,4 +1,4 @@
-Welcome to the aphrodite wiki!
+Welcome to the aphrodite wiki! Currently, this wiki is based on **v3.0.0** and above. Anything written here may not apply to any previous versions.
 
 aphrodite is a winforms application built on c# 11 (preview), running on .NET Framework 4.7.2.
 
