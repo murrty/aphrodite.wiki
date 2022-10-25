@@ -57,11 +57,13 @@ Additionally, see the *schemas* page for information about the artist schema key
 As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
 
 # Wildcards
-The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance). Currently, these are hardchecked and any legitimate tags that contain that value will be added to the wildcard list. This may be looked at in the future.
+The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance).
 
 `*` -> Matches any character(s) of any length (0 - ∞)  
 `?` -> Matches any character one time, if one exists.  
 `()` -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
+
+If any characters that denote a wildcard are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
 
 # Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
