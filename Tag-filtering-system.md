@@ -56,26 +56,52 @@ Additionally, see the *schemas* page for information about the artist schema key
 # Tagging style
 As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
 
-# Wildcards
-The system supports using `wildcard` tags, which are checked using regular expression (which could impact parsing performance).
+# Absolute tags
+`absolute` tags are tags that are "as_is", and only need a basic comparer for determining if the tag is filtered. They are hash-based to speed up tag matching considerably. Large tag filter lists _may_ impact performance, but I have not found evidence of that yet.
 
-`*` -> Matches any character(s) of any length (0 - ∞)  
-`?` -> Matches any character one time, if one exists.  
-`()`\* -> Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.
+# Wildcard tags
+`wildcard` tags are tag that are special built for comparing a tag that may match a pattern that the `wildcard` represents. They are more flexible than absolute tags and uses Regular Expression to scan tags. You cannot input your own regex strings, as the program auto-escapes the tag before generating the wildcard. Due to the slower nature of Regular Expression, the parsing time will likely be impacted when `wildcard` tags are being checked.
+
+|quantifier|effect|
+|-|-|
+`*`|Matches any character(s) of any length (0 - ∞)|
+|`?`|Matches any character one time, if one exists.|
+|`(...)` \*|Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.|
+
+_\*Wildcard tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis.  
+To mark wildcard tags with only that quantifier, add the only-parenthesis quantifier `!()` to the front of the tag._
 
 If any characters that denote a wildcard are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
 
-_\*Wildcard tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis. To mark wildcard tags with only that quantifier, add `!()` to the front of the tag._
+|example tag|status|
+|-|-|
+|`wildcard*`|valid wildcard, loaded as wildcard|
+|`-wildcard*`|valid wildcard, not loaded|
+|`tag*(_here)`|valid wildcard, loaded as wildcard|
+|`tag_(here)`|invalid wildcard, loaded as absolute tag|
+|`!()tag_(here)`|valid wildcard, loaded as wildcard|
+|`tag*_(here`|invalid wildcard, not loaded|
+|`!()tag_(here`|invalid wildcard, not loaded|
 
 # Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
 
-`this_tag_is_enabled` -> The tag will be loaded and generated if it is a wildcard.  
-`-this_tag_is_disabled` -> The tag will not be loaded and will not be generated if it is a wildcard.
+|wildcard tag|status|
+|-|-|
+|`this_tag_is_enabled`|The tag will be loaded.|
+|`-this_tag_is_disabled`|The tag will not be loaded.|
 
 This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
 
 If a wildcard requires a specific mark at the start of the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the specific mark, it has to be the first character of the tag.
+
+|wildcard tag|status|
+|-|-|
+|`(this)_wildcard_tag_is_enabled*`|The tag will be loaded and generated.|
+|`-(this)_wildcard_tag_is_disabled*`|The tag will not be loaded nor generated.|
+|`(-this)_wildcard_tag_is_enabled*`|The tag will be loaded and generated, notice the parenthesis quantifier before the hyphen.|
+|`-!()(this)_wildcard_tag_is_enabled`|The tag will not be loaded and generated, notice the only-parenthesis quantifier after the hyphen.|
+|`!()-(this)_wildcard_tag_is_disabled`|The tag will be loaded and generated, notice the only-parenthesis quantifier before the hyphen.|
 
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
