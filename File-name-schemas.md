@@ -25,7 +25,7 @@ Additionally, file names can have large lengths in names. It's recommended that 
 |`%page%` \*\*\*\*|The page number of the post in the pool.|
 
 _\*This value may be different when re-downloading. See the forewarning for information._  
-_\*\*This value should be considered a dynamic value. See the Artist values section below._  
+_\*\*This value should be considered a dynamic value. See the [Artist values](https://github.com/murrty/aphrodite/wiki/File-name-schemas#artist-values) section below._  
 _\*\*\*If a booru supports in-place updating of files, this value may be a dynamic value._  
 _\*\*\*\*The value should be updated when re-downloading the pool. If it is not, it may be inconsistent._
 
