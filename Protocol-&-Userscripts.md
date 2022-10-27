@@ -6,6 +6,8 @@ A url protocol, by design, is used by the browser to forward data to another pro
 ## `aphrodite` protocol
 The `aphrodite` protocol is used by the application. Previously, `pools`, `tags`, `image`, and `poolwl` were used separately, but have since been merged into one handler (Since 2.3.0-1).
 
+Installing the protocol requires running the application as administrator. It's not recommended to perform any downloads while it is running as administrator, for safety reasons.
+
 # Userscript
 A userscript is a custom script that is ran on websites that do not contain said script. It is usually downloaded to a webbrowser specific add-on, such as `greasemonkey`, `tampermonkey`, and more recently, `violentmonkey`.
 
