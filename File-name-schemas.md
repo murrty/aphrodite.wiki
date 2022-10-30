@@ -13,7 +13,7 @@ Additionally, file names can have large lengths in names. It's recommended that 
 |`%rating%` \*|The full name of the rating; `explicit`, `questionable`, etc.|
 |`%rating2%` \*|The single-letter of the rating; `e`, `q`, etc.|
 |`%artist%` \*\*|The first value within the artist tags list.|
-|`%ext%`|The extension of the file. If boorus support in-place updating, this value may be different.|
+|`%ext%` \*\*\*|The extension of the file. If boorus support in-place updating, this value may be different.|
 |`%fav_count%` \*|The favorite count of the post.|
 |`%score%` \*|The score (sum) of the post.|
 |`%scoreup%` \*|The upvote score of the post.|
