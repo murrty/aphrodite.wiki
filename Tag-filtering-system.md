@@ -100,8 +100,8 @@ If a wildcard requires a specific mark at the start of the tag, the hyphen must 
 |`(this)_wildcard_tag_is_enabled*`|The tag will be loaded and generated.|
 |`-(this)_wildcard_tag_is_disabled*`|The tag will not be loaded nor generated.|
 |`(-this)_wildcard_tag_is_enabled*`|The tag will be loaded and generated, notice the parenthesis quantifier before the hyphen.|
-|`-!()(this)_wildcard_tag_is_enabled`|The tag will not be loaded and generated, notice the only-parenthesis quantifier after the hyphen.|
-|`!()-(this)_wildcard_tag_is_disabled`|The tag will be loaded and generated, notice the only-parenthesis quantifier before the hyphen.|
+|`-!()(this)_wildcard_tag_is_disabled`|The tag will not be loaded and generated, notice the only-parenthesis quantifier after the hyphen.|
+|`!()-(this)_wildcard_tag_is_enabled`|The tag will be loaded and generated, notice the only-parenthesis quantifier before the hyphen.|
 
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
