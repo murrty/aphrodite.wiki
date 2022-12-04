@@ -128,5 +128,10 @@ Resets the tag filter list, by removing all tags.
 
 # Arguments
 Tag filters that get modified through an argument while a instance of aphrodite is running will **not** update the filter used by that instance. Be sure to restart the application to re-apply the tags.
+
+# Tag scanner (offending tags checker)
+This function is available for any participating providers that implement a IOffendingTagProvider instance. The provider is only tasked with returning a tag array with all the tags available on the post, and aphrodite will scan it and display the filtered tags in their respective filter list. It is very useful for people with large filtered tag lists.
+
+For more information about implementing, check the [Providers & Plugins](https://github.com/murrty/aphrodite/wiki/Providers-&-Plugins#ioffendingtagprovider) page.
 ***
 _The tag filtering system outlined here is information about the system on version 3.0.0 and above._
