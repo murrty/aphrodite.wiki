@@ -78,10 +78,13 @@ If any characters that denote a wildcard are legitimate for the tag and NOT a wi
 |`wildcard*`|valid wildcard, loaded as wildcard|
 |`-wildcard*`|valid wildcard, not loaded|
 |`tag*(_here)`|valid wildcard, loaded as wildcard|
-|`tag_(here)`|invalid wildcard, loaded as absolute tag|
+|`tag_(here)`|invalid wildcard, loaded as absolute tag - the parenthesis quantifier doesn't have the flag|
 |`!()tag_(here)`|valid wildcard, loaded as wildcard|
-|`tag*_(here`|invalid wildcard, not loaded|
-|`!()tag_(here`|invalid wildcard, not loaded|
+|`tag*_(here`|invalid wildcard, not loaded - the parenthesis quantifier is broken|
+|`tag*_\(here`|valid wildcard, loaded as wildcard - the broken parenthesis quantifier is escaped|
+|`!()tag_(here`|invalid wildcard, not loaded - the parenthesis quantifier is broken|
+
+Any broken wildcard tags will display a `InvalidWildcardException` error due to the loading process checking each wildcard tag before being added to the generated filter.
 
 # Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
