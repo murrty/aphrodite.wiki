@@ -127,6 +127,29 @@ The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` st
 * `void SaveInfo(DownloadInfo...)`  
 The pre-download step that saves the post infos as well as the main pool information in the `Data.PoolInfo` object. This is handled by the provider due to, again, each API being unique. You are responsible for using `DownloadHelpers.SaveInfo(Post)` to save each info.
 
+## IOffendingTagProvider
+This provider was created for a simple way to check individual posts that may have been filtered that the user wishes to NOT have lost. It doesn't overwrite the tag filters and it doesn't download the images, only the API data.
+
+This interface is not required to implement everything, only the things below are used.
+
+### Fields
+* `Name`  
+The name of the provider. This will appear in the log and the drop-down buttons on the main form.
+* `SiteAccessName`  
+The short and sweet URL to access the booru. An example would be `e621.net`. There is no `https` or subdomains, just the domain name and TLD.
+* `Icon`  
+The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.
+* `Available`  
+The flag that the provider is available to be loaded and used. This should not be `true` unless it's a `release` built library, and is finished and safe for using.
+
+### Methods
+* `string[] GetPostTags(string, IOffendingTagProvider.ApiDownload delegate(string, out string))`  
+The main method that is called for the provider to get the API data. The provider should only work with the tags from the API to return to the callee.
+* `GetPostId(string)`  
+The helper method to get the ID of the post for the main form to handle with. It's passed to `GetPostTags(...)`.
+
+Every other implemented field or function can be safely ignored as it is not used by the form.
+
 ## ICustomProvider
 Custom providers are not supported quite yet, due to concerns. I will hopefully find a way to solve those concerns, so I can remove the InkBunny and Imgur downloader from the main application and have them be their own custom provider. Until then, this section will remain as is.
 
