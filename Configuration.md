@@ -60,4 +60,4 @@ These settings affect the application, or all types of downloads.
 No options are available, except for `install aphrodite protocol`
 
 ## Schemas
-Provides an input for `tags`, `pools`, and `image` file names to be customized.
+Provides an input for `tags`, `pools`, and `image` file names to be customized. [For information about the file name schema, check it's wiki page](https://github.com/murrty/aphrodite/wiki/File-name-schemas)
