@@ -60,7 +60,9 @@ Whether the provider supports downloading single pages from the API. In general,
 
 ### Methods
 * `bool ValidPageUrl(string)`  
-Returns `true` if the input `string` is a valid page URL for the provider; otherwise, `false`. This is used for tags and page downloading.
+Returns `true` if the input `string` is a valid page URL for the provider; otherwise, `false`. This is used for page downloading.
+* `bool ValidPageWithTagsUrl(string)`  
+Returns `true` if the input `string` is a valid page URL that contains tags; otherwise, `false`. This is used for extracting tags from page urls.
 * `Uri GetApiUrl(Uri)`  
 Returns a new Uri that converts the input Uri into an API Uri. This should not mess with important data, such as tags or page number, and should only change necessary data to access the API with the values in the input Uri.
 * `string ExtractTagsFromUri(Uri)`  
