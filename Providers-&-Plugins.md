@@ -22,40 +22,42 @@ _If for any reason you need to see a reference, view the internal providers sour
 ## IProvider
 The default provider interface. It is not used generally for much, but every provider (aside from `ICustomProvider`) implement this interface, and it's methods and values.
 
-### Fields
-* `Name`  
+### Properties
+* `string Name`  
 The name of the provider. This will appear in the log and the drop-down buttons on the main form.
-* `SiteAccessName`  
+* `string SiteAccessName`  
 The short and sweet URL to access the booru. An example would be `e621.net`. There is no `https` or subdomains, just the domain name and TLD.
-* `Icon`  
+* `Image Icon`  
 The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.
-* `BaseUrl`  
+* `string BaseUrl`  
 The base URL that will be used to connect to the API, with format parameters following
     * `{0}` must be the tag or pool id or the image id, or whatever necessary identifier.
     * `{1}` should the the page number for page downloads, if applicable.
     * `{2}` should be the max amount of files displayed per page, if applicable.
-* `FolderName`  
+* `string FolderName`  
 The name of the output folder that the downloader will save the files to. I usually use acronyms for boorus that have words, like `furbooru` would become `fb`, but you can choose whatever.
-* `PostsPerPage`  
+* `int PostsPerPage`  
 The amount of posts that will appear per-page on the API. Image downloads, and some pool boorus will not require this value.
-* `DateTimeFormat`  
+* `string DateTimeFormat`  
 If the booru has a DateTime object, this should be the format of that value. Unix epoch timestamps are not currently supported.
-* `SupportsFileSizes`  
+* `bool SupportsFileSizes`  
 The flag for the downloader to display a total download size, if the API contains a value for the file size for each file.
-* `Available`  
+* `bool Available`  
 The flag that the provider is available to be loaded and used. This should not be `true` unless it's a `release` built library, and is finished and safe for using.
 
 ### Methods
-* `Initialize()`  
+* `void Initialize()`  
 Loads the provider instance, and runs any necessary code to make the provider work.
+* `void PrepareDownloadClient(HttpClientAddons)`  
+Occurs when the download client of the download instance is created. This will allow you to add required data to the client before it is used. It currently only allows cookies to be added.
 
 ## ITagProvider
 The provider that is used for downloading files using tags. It's the main attraction.
 
-### Fields
-* `BooruType`  
+### Properties
+* `BooruType BooruType`  
 This tells the program what kind of booru downloader to use, either `DanBooru` or `Philomena`. The choice here affects whether `Explicit`, `Questionable`, `Safe` are the only 3 or if `Mature` and `Suggestive` are additional columns on the downloader form. (They are separate forms, but you know.)
-* `SupportsPageDownload`  
+* `bool SupportsPageDownload`  
 Whether the provider supports downloading single pages from the API. In general, most `tag` providers do have support for this, but the program does extra logic for page downloads to ensure it's successful.
 
 ### Methods
@@ -73,11 +75,11 @@ Returns the current page number extracted from the input Uri. If no page number 
 Returns the input tags that get sanitized for use based on the `Identifier` bool value:
     * `true` -> The tags should appear as pretty as possible, to display to the user on the form.
     * `false` -> The tags should be as friendly as possible to the API, which may require encoding into HTML. It's up to the provider to format them.
-* \* `void PreParse(DownloadInfo...)`  
-This will occur before the main API parsing begins. This is where the provider can add any necessary cookies to the web client, or do any changes it requires. Do not change the `UserAgent` of the web client, it will be changed back to the programs' internal user agent.
-* \* `void Parse(DownloadInfo...)`  
+* \* `void PreParse(DownloadInfo, TagList, Counts, TagData, ref bool)`  
+This will occur before the main API parsing begins.
+* \* `void Parse(DownloadInfo, TagList, Counts, TagData, ref bool)`  
 The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` string into an API object,using `DownloadInfo.CurrentJson.JsonDeserialize<T>([string DateTimeFormat])`. You are responsible for the loops through the pages' files, adding files to the lists, and incrementing required counts. This would be more automated, but each API is unique.
-* \* `void SaveInfo(DownloadInfo...)`  
+* \* `void SaveInfo(DownloadInfo, TagList, string)`  
 The pre-download step that saves the post infos. This is handled by the provider due to, again, each API being unique. You are responsible for using `DownloadHelpers.SaveInfo(List.*)` to save each info.
 
 _\* - Multiple instances of this method exists within the provider interface. Choose the right method, and use `ThrowException.ThrowNonXProvider();` on the non-matching booru type methods._
@@ -85,8 +87,10 @@ _\* - Multiple instances of this method exists within the provider interface. Ch
 ## IPoolProvider
 The provider that is used for downloading pools from boorus. The less used, but equally appreciated part.
 
-#### Fields
-* `BasePoolUrl`  
+#### Properties
+* `BooruType BooruType`  
+This tells the program what kind of booru downloader to use, either `DanBooru` or `Philomena`. The choice here affects whether `Explicit`, `Questionable`, `Safe` are the only 3 or if `Mature` and `Suggestive` are additional columns on the downloader form. (They are separate forms, but you know.)
+* `string BasePoolUrl`  
 The base URL for the Pool API. This should include data such as the pool name, pool description, pool post IDs, etc.
 
 #### Methods
@@ -98,35 +102,37 @@ Returns `true` if the input `string` is a valid pool ID for the provider; otherw
 Returns the pool id that is extracted from the pool url in the `string` parameter.
 * `string CleanUrl(string)`  
 Returns the pool url from the `string` parameter that has any unnecessary data removed from it.
-* \* `void PreParse(DownloadInfo...)`  
-This will occur before the main API parsing begins. This is where the provider can add any necessary cookies to the web client, or do any changes it requires. Do not change the `UserAgent` of the web client, it will be changed back to the programs' internal user agent.
-* \* `void ExtractInfo(DownloadInfo...)`  
+* \* `void PreExtract(DownloadInfo, PoolList, Counts, PoolData, ref bool)`  
+Occurs before the first API connection, allowing you to set anything required (if required).
+* \* `void ExtractInfo(DownloadInfo, PoolList, PoolData)`  
 This will extract information from the pool, such as the name, and the amount of pages to download (if it's possible to calculate).
-* \* `void Parse(DownloadInfo...)`  
+* \* `void PreParse(DownloadInfo, PoolList, Counts, PoolData, ref bool)`  
+This will occur before the main API parsing begins.
+* \* `void Parse(DownloadInfo, PoolList, Counts, PoolData, ref bool)`  
 The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` string into an API object,using `DownloadInfo.CurrentJson.JsonDeserialize<T>([string DateTimeFormat])`. You are responsible for the loops through the pages' files, adding files to the lists, and incrementing required counts. This would be more automated, but each API is unique.
-* \* `void SaveInfo(DownloadInfo...)`  
+* \* `void SaveInfo(DownloadInfo, PoolList, PoolData, string)`  
 The pre-download step that saves the post infos as well as the main pool information in the `Data.PoolInfo` object. This is handled by the provider due to, again, each API being unique. You are responsible for using `DownloadHelpers.SaveInfo(List.*)` to save each info.
 
 _\* - Multiple instances of this method exists within the provider interface. Choose the right method, and use `ThrowException.ThrowNonXProvider();` on the non-matching booru type methods._
 
 ## IImageProvider
-The provider for downloading single images. This is a very simple provider, and is 100% ambiguous when it comes to data. All of it is basically handled by the provider.
+The provider for downloading single images. This is a very simple provider and is 100% ambiguous when it comes to data. All of it is basically handled by the provider, which means any site is technically supported, if implemented properly.
 
-#### Fields
-There are no specific fields for the image provider.
+#### Properties
+There are no specific properties for the image provider.
 
 #### Methods
-* `bool ValidPostLink(string)`  
+* `bool ValidImageLink(string)`  
 Returns `true` if the input `string` value is a valid post link for the provider; otherwise, `false`.
 * `bool ValidId(string)`  
 Returns `true` if the input `string` value is a valid post ID for the provider; otherwise, `false`.
 * `string ExtractImageId(string)`  
 Returns the image ID that gets extracted from the input `string` value.
-* `void PreParse(DownloadInfo...)`  
-This will occur before the main API parsing begins. This is where the provider can add any necessary cookies to the web client, or do any changes it requires. Do not change the `UserAgent` of the web client, it will be changed back to the programs' internal user agent.
-* `void Parse(DownloadInfo...)`  
+* `void PreParse(DownloadInfo, ImageData, ref bool)`  
+This will occur before the main API parsing begins.
+* `void Parse(DownloadInfo, ImageData, ref bool)`  
 The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` string into an API object,using `DownloadInfo.CurrentJson.JsonDeserialize<T>([string DateTimeFormat])`. Here you are responsible for generating required data for the file.
-* `void SaveInfo(DownloadInfo...)`  
+* `void SaveInfo(DownloadInfo, ImageData)`  
 The pre-download step that saves the post infos as well as the main pool information in the `Data.PoolInfo` object. This is handled by the provider due to, again, each API being unique. You are responsible for using `DownloadHelpers.SaveInfo(Post)` to save each info.
 
 ## IOffendingTagProvider
@@ -134,14 +140,14 @@ This provider was created for a simple way to check individual posts that may ha
 
 This interface is not required to implement everything, only the things below are used.
 
-### Fields
-* `Name`  
+### Properties
+* `string Name`  
 The name of the provider. This will appear in the log and the drop-down buttons on the main form.
-* `SiteAccessName`  
+* `string SiteAccessName`  
 The short and sweet URL to access the booru. An example would be `e621.net`. There is no `https` or subdomains, just the domain name and TLD.
-* `Icon`  
+* `Image Icon`  
 The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.
-* `Available`  
+* `bool Available`  
 The flag that the provider is available to be loaded and used. This should not be `true` unless it's a `release` built library, and is finished and safe for using.
 
 ### Methods
@@ -175,7 +181,7 @@ The pool wishlist is supported by using `poolwl:<your GUID> <pool url> [pool nam
 Finally, arguments with spaces `should` `be` `"in doubble-quotes"`. If you require using double-quotes, you can `\"escape\"` them or use the internal double-quote marker `{{%DQ%}}`. If you require that marker for other purposes, it is up to you to work around it.
 
 ## Json and XML
-aphrodite uses `DataContractJsonSerializer` to serialize and deserialize. If your provider uses XML, you can actually use the `string.XmlToJsonDeserialize(string)` method to convert it to a JSON object and then deserialize, and you can use `XmlConversion.XmlToJson(string)` to get a string version of the Json to paste as a json class.
+aphrodite uses `DataContractJsonSerializer` to serialize and deserialize. If your provider uses XML, you can use the `string.XmlToJsonDeserialize(string)` method to convert it to a JSON object and then deserialize. You can use `string XmlConversion.XmlToJson(string)` to get a string version of the Json to paste as a json class.
 
 ## Hosting your provider
 aphrodite will host the provider, if you wish to push it to the repo. However, issues opened regarding your provider will be marked as `invalid`. If you wish to handle issues, you can open your own repo and either open a new issue asking to be added to the wiki, or if it's supported, open a wiki edit pull request to add yours to the list.
