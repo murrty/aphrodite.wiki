@@ -13,8 +13,6 @@ The following GUIDs are not allowed to be used:
 * `00000000-0000-0000-0000-000000000000` -> An invalid GUID, which is the default value. Defers to the internal e621 provider.
 * `0fb5a737-ea09-4615-8048-0dc2bacede18` -> aphrodites GUID. Defers to the internal e621 provider.
 
-Provider classes must be using the `aphrodite.providers` namespace (the classes that implement one of the provider interfaces).
-
 Finally, your provider should be as hands-off to the main application as possible. The program will call the provider when it requires data, but the provider should only call the program for the tag filtering system and saving the infos.
 
 _If for any reason you need to see a reference, view the internal providers sources in the repo. They should only be used for reference._
