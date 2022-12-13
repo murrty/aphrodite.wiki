@@ -15,7 +15,7 @@ The following GUIDs are not allowed to be used:
 
 Finally, your provider should be as hands-off to the main application as possible. The program will call the provider when it requires data, but the provider should only call the program for the tag filtering system and saving the infos.
 
-_If for any reason you need to see a reference, view the internal providers sources in the repo. They should only be used for reference._
+_You should create your own logic to parse & save. Although the internal e621 providers can be used as a reference for what you should do, do NOT use it as a copy/paste for your own provider._
 
 ## IProvider
 The default provider interface. It is not used generally for much, but every provider (aside from `ICustomProvider`) implement this interface, and it's methods and values.
