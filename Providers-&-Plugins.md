@@ -156,6 +156,10 @@ The main method that is called for the provider to get the API data. The provide
 * `GetPostId(string)`  
 The helper method to get the ID of the post for the main form to handle with. It's passed to `GetPostTags(...)`.
 
+### Delegates
+* `string ApiDownload(string)`  
+This is called back to the offending tag form to download the API data from the input string. The return value is the downloaded data as a string.
+
 Every other implemented field or function can be safely ignored as it is not used by the form.
 
 ## ICustomProvider
