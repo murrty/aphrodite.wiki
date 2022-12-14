@@ -147,9 +147,11 @@ The short and sweet URL to access the booru. An example would be `e621.net`. The
 The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.
 * `bool Available`  
 The flag that the provider is available to be loaded and used. This should not be `true` unless it's a `release` built library, and is finished and safe for using.
+* `string SearchBaseUrl`  
+The base URL for a Search URL. This may not be implemented in the release build due to some concerns.
 
 ### Methods
-* `string[] GetPostTags(string, IOffendingTagProvider.ApiDownload delegate(string, out string))`  
+* `string[] GetPostTags(string, IOffendingTagProvider.ApiDownload delegate string(string))`  
 The main method that is called for the provider to get the API data. The provider should only work with the tags from the API to return to the callee.
 * `GetPostId(string)`  
 The helper method to get the ID of the post for the main form to handle with. It's passed to `GetPostTags(...)`.
