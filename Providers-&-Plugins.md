@@ -99,11 +99,11 @@ This will occur before the main API parsing begins.
 * `void Parse(PoolDownloadInfo, PoolList, Counts, PoolData, ref bool)`  
 The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` string into an API object,using `DownloadInfo.CurrentJson.JsonDeserialize<T>([string DateTimeFormat])`. You are responsible for the loops through the pages' files, adding files to the lists, and incrementing required counts. This would be more automated, but each API is unique.
 
-#### Shared Properties
+### Shared Properties
 * `string BasePoolUrl`  
 The base URL for the Pool API. This should include data such as the pool name, pool description, pool post IDs, etc.
 
-#### Shared Methods
+### Shared Methods
 * `bool ValidPoolUrl(string)`  
 Returns `true` if the input `string` is a valid pool URL for the provider; otherwise, `false`.
 * `bool ValidId(string)`  
