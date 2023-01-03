@@ -53,19 +53,27 @@ Occurs when the download client of the download instance is created. This will a
 The provider that is used for downloading files using tags. It's the main attraction.
 
 ### Sub-providers
-ITagProvider isn't used as the main provider interface, instead there are sub-providers to access certain methods. These methods contain different types of parameters that are specific to that booru type. Currently supported sub-providers are `IDanBooruTagProvider` and `IPhilomenaTagProvider`.
+ITagProvider isn't used as the main provider interface, instead there are sub-providers to differentiate them and pass them to their proper provider. Currently supported sub-providers are `IDanBooruTagProvider` and `IPhilomenaTagProvider`. No unique methods are currently used.
 
-#### Methods
-* `void PreParse(TagDownloadInfo, TagList, Counts, TagData, ref bool)`  
-This will occur before the main API parsing begins.
-* `void Parse(TagDownloadInfo, TagList, Counts, TagData, ref bool)`  
-The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` string into an API object,using `DownloadInfo.CurrentJson.JsonDeserialize<T>([string DateTimeFormat])`. You are responsible for the loops through the pages' files, adding files to the lists, and incrementing required counts. This would be more automated, but each API is unique.
+### Derived Objects
+ITagProvider heavily uses a base `Post` object to maintain a certain level of ambiguity. The provider must fill in the following properties when parsing:
 
-### Shared Properties
+* `string ParsingPostId`
+* `string GeneratedFileName`
+* `string DownloadURL`
+* `string ParsingFileExtension`
+* `int ParsingScore`
+* `int ParsingFavoriteCount`
+* `List<string> ParsingTags`
+* `long ParsingFileSize`
+
+If any of the value names above are desired or are available by the API when deserializing, you may use `new` or `override`. However you must use `base.Property` in the get/set operations of the property so the downloader can handle the data from the API. All other properties in the object are handled by the downloader.
+
+### Properties
 * `bool SupportsPageDownload`  
 Whether the provider supports downloading single pages from the API. In general, most `tag` providers do have support for this, but the program does extra logic for page downloads to ensure it's successful.
 
-### Shared Methods
+### Methods
 * `bool ValidPageUrl(string)`  
 Returns `true` if the input `string` is a valid page URL for the provider; otherwise, `false`. This is used for page downloading.
 * `bool ValidPageWithTagsUrl(string)`  
@@ -80,6 +88,16 @@ Returns the current page number extracted from the input Uri. If no page number 
 Returns the input tags that get sanitized for use based on the `Identifier` bool value:
     * `true` -> The tags should appear as pretty as possible, to display to the user on the form.
     * `false` -> The tags should be as friendly as possible to the API, which may require encoding into HTML. It's up to the provider to format them.
+* `Post[] LoadExistingPosts(string Json);`  
+Returns a `Post` array that deserializes the `Json` value, which is the previously saved info data.
+* `Post[] DeserializePage(string Json)`  
+Returns a `Post` array of pages from an API download. The provider is required to give the right array or to return an empty array (which will break the loop).
+* `bool Parse(Post, string)`  
+Parses the `Post` object, using the `string` file name schema to generate a file name for that post that is supported by the provider. Return `true` if the file is able to be downloaded at all, otherwise `false.
+* `bool PostUpdated(Post, Post)`  
+Returns `true` if the `NewPost` is newer than `ExistingPost`.
+* `PostReplaced(Post, Post)`  
+Returns `true` if the `NewPost` has a file that replaced a previous version compared to `ExistingPost`.
 * `string GetInfoString(List<object>, List<object>)`  
 Pre-downloading retrieves the info string for the lists of New and Existing posts. This should return a string of the two lists joined together. This is also the method where you can order the lists or do any last-minute modifications to the post objects, if required.
 
@@ -87,23 +105,28 @@ Pre-downloading retrieves the info string for the lists of New and Existing post
 The provider that is used for downloading pools from boorus. The less used, but equally appreciated part.
 
 ### Sub-providers
-IPoolProvider isn't used as the main provider interface, instead there are sub-providers to access certain methods. These methods contain different types of parameters that are specific to that booru type. Currently supported sub-providers are `IDanBooruPoolProvider` and `IPhilomenaPoolProvider`.
+IPoolProvider isn't used as the main provider interface, instead there are sub-providers to differentiate them and pass them to their proper provider. Currently supported sub-providers are `IDanBooruPoolProvider` and `IPhilomenaPoolProvider`. No unique methods are currently used.
 
-#### Methods
-* `void PreExtract(PoolDownloadInfo, PoolList, Counts, PoolData, ref bool)`  
-Occurs before the first API connection, allowing you to set anything required (if required).
-* `void ExtractInfo(PoolDownloadInfo, PoolList, PoolData)`  
-This will extract information from the pool, such as the name, and the amount of pages to download (if it's possible to calculate).
-* `void PreParse(PoolDownloadInfo, PoolList, Counts, PoolData, ref bool)`  
-This will occur before the main API parsing begins.
-* `void Parse(PoolDownloadInfo, PoolList, Counts, PoolData, ref bool)`  
-The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` string into an API object,using `DownloadInfo.CurrentJson.JsonDeserialize<T>([string DateTimeFormat])`. You are responsible for the loops through the pages' files, adding files to the lists, and incrementing required counts. This would be more automated, but each API is unique.
+### Derived Objects
+IPoolProvider heavily uses a base `Pool` object to maintain a certain level of ambiguity. The provider must fill in the following properties:
 
-### Shared Properties
+* `bool SingleApiParse`
+* `int TotalPagesToDownload` (Only if `SingleApiParse` is `false` or requires another API download.)
+* `List<uint> OrderedPagePostIDs`
+* `string ParsingPoolId`
+* `bool PageDeleted`
+* `string PoolName`
+* `Post[] PoolPosts` (Only if `SingleApiParse` is true and the JSON from extracting the pool info has all the page information required.)
+
+If any of the value names above are desired or are available by the API when deserializing, you may use `new` or `override`. However you must use `base.Property` in the get/set operations of the property so the downloader can handle the data from the API. `string FormattedPoolName` is filled in by the downloader.
+
+In addition to the `Post` objects (which can be read above).
+
+### Properties
 * `string BasePoolUrl`  
 The base URL for the Pool API. This should include data such as the pool name, pool description, pool post IDs, etc.
 
-### Shared Methods
+### Methods
 * `bool ValidPoolUrl(string)`  
 Returns `true` if the input `string` is a valid pool URL for the provider; otherwise, `false`.
 * `bool ValidId(string)`  
@@ -112,6 +135,18 @@ Returns `true` if the input `string` is a valid pool ID for the provider; otherw
 Returns the pool id that is extracted from the pool url in the `string` parameter.
 * `string CleanUrl(string)`  
 Returns the pool url from the `string` parameter that has any unnecessary data removed from it.
+* `Pool GetPool(string)`  
+Returns a `Pool` object that is the provider-specific Pool object with its required values.
+* `Post[] LoadExistingPosts(string Json);`  
+Returns a `Post` array that deserializes the `Json` value, which is the previously saved info data.
+* `Post[] DeserializePage(string Json)`  
+Returns a `Post` array of pages from an API download. The provider is required to give the right array or to return an empty array (which will break the loop).
+* `bool Parse(Post, string, out uint)`  
+Parses the `Post` object, using the `string` file name schema to generate a file name for that post that is supported by the provider. Return `true` if the file is able to be downloaded at all, otherwise `false. The `uint` value must be the PostID of that post, so the downloader can find the number of the page.
+* `bool PostUpdated(Post, Post)`  
+Returns `true` if the `NewPost` is newer than `ExistingPost`.
+* `PostReplaced(Post, Post)`  
+Returns `true` if the `NewPost` has a file that replaced a previous version compared to `ExistingPost`.
 * `bool PoolInfoChanged(string, object)`  
 Returns `true` if the `string` (which is the previous pool.json file, you should deserialize it to compare) is different to the base pool info in `object`. If the string is invalid, return `true`; if the `object` is invalid, return `false`.
 * `string GetPoolInfoString(object)`  
