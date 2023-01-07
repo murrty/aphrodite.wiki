@@ -59,44 +59,52 @@ As noted above, the tag filter system uses the `DanBooru` style of tagging, whic
 # Absolute tags
 `absolute` tags are tags that are "as_is", and only need a basic comparer for determining if the tag is filtered. They are hash-based to speed up tag matching considerably. Large tag filter lists _may_ impact performance, but I have not found evidence of that yet.
 
-# Wildcard tags
-`wildcard` tags are tag that are special built for comparing a tag that may match a pattern that the `wildcard` represents. They are more flexible than absolute tags and uses Regular Expression to scan tags. You cannot input your own regex strings, as the program auto-escapes the tag before generating the wildcard. Due to the slower nature of Regular Expression, the parsing time will likely be impacted when `wildcard` tags are being checked.
+# Regex tags
+`regex` tags are tag that are special built for comparing a tag that may match a pattern that the quantifiers of that tag represent. They are more flexible than absolute tags and uses Regular Expression (hence "regex") to scan tags. Due to the slower nature of Regular Expression, the parsing time will likely be impacted when `regex` tags are being checked.
+
+Each tags will be tested before being enabled to ensure that they work. If they do not pass a basic regex test, they will not be loaded and you'll be presented with an exception window.
 
 |quantifier|effect|
 |-|-|
-`*`|Matches any character(s) of any length (0 - ∞)|
-|`?`|Matches any character one time, if one exists.|
-|`(...)` \*|Matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.|
+`*`|Matches any character(s) of any length or nothing at all (0 - ∞)|
+|`?`|Matches any character one time or nothing at all.|
+|`(...)` \*|Optionally matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.|
 
-_\*Wildcard tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis.  
+_\*Regex tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis.  
 To mark wildcard tags with only that quantifier, add the only-parenthesis quantifier `!()` to the front of the tag._
 
-If any characters that denote a wildcard are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
+If any characters that denote a regex are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
 
+## Using your own regex strings
+You can use your own regular expression strings instead of using program-generated regular expression strings by adding a tilde `~` at the start of the tag. The program will not generate a regular expression string to generate and the program will use the data after the tilde as the regular expression.
+
+## Example quantifiers
 |example tag|status|
 |-|-|
-|`wildcard*`|valid wildcard, loaded as wildcard|
-|`-wildcard*`|valid wildcard, not loaded|
-|`tag*(_here)`|valid wildcard, loaded as wildcard|
-|`tag_(here)`|invalid wildcard, loaded as absolute tag - the parenthesis quantifier doesn't have the flag|
-|`!()tag_(here)`|valid wildcard, loaded as wildcard|
-|`tag*_(here`|invalid wildcard, not loaded - the parenthesis quantifier is broken|
-|`tag*_\(here`|valid wildcard, loaded as wildcard - the broken parenthesis quantifier is escaped|
-|`!()tag_(here`|invalid wildcard, not loaded - the parenthesis quantifier is broken|
+|`wildcard*`|valid regex tag, loaded as regex tag|
+|`-wildcard*`|valid regex tag, not loaded|
+|`tag*(_here)`|valid regex tag, loaded as regex tag|
+|`tag_(here)`|invalid regex tag, loaded as absolute tag - the parenthesis quantifier doesn't have the flag|
+|`!()tag_(here)`|valid regex tag, loaded as regex tag|
+|`tag*_(here`|invalid regex tag, not loaded - the parenthesis quantifier is broken|
+|`tag*_\(here`|valid regex tag, loaded as wildcard - the broken parenthesis quantifier is escaped|
+|`!()tag_(here`|invalid regex tag, not loaded - the parenthesis quantifier is broken|
+|`~tag.?here|valid regex tag, loaded as regex tag|
+|`-~tag.?here|valid regex tag, not loaded|
 
-Any broken wildcard tags will display a `InvalidWildcardException` error due to the loading process checking each wildcard tag before being added to the generated filter.
+Any broken regex tags will display a `InvalidRegexTagException` error due to the loading process checking each wildcard tag before being added to the generated filter.
 
 # Disabling tags
 Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
 
-|wildcard tag|status|
+|tag|status|
 |-|-|
 |`this_tag_is_enabled`|The tag will be loaded.|
 |`-this_tag_is_disabled`|The tag will not be loaded.|
 
 This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
 
-If a wildcard requires a specific mark at the start of the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the specific mark, it has to be the first character of the tag.
+If a regex requires a specific mark at the start of the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the specific mark, it has to be the first character of the tag. This applies to user-created regex strings as well, the hyphen must be before the tilde to disable that tag.
 
 |wildcard tag|status|
 |-|-|
