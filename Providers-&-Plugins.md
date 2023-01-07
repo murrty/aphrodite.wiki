@@ -174,7 +174,7 @@ The main parsing logic. Here you can serialize the `DownloadInfo.CurrentJson` st
 * `void SaveInfo(DownloadInfo, ImageData)`  
 The pre-download step that saves the post infos as well as the main pool information in the `Data.PoolInfo` object. This is handled by the provider due to, again, each API being unique. You are responsible for using `DownloadHelpers.SaveInfo(Post)` to save each info.
 
-## IOffendingTagProvider
+## ITagScannerProvider
 This provider was created for a simple way to check individual posts that may have been filtered that the user wishes to NOT have lost. It doesn't overwrite the tag filters and it doesn't download the images, only the API data.
 
 This interface is not required to implement everything, only the things below are used.
@@ -188,13 +188,15 @@ The short and sweet URL to access the booru. An example would be `e621.net`. The
 The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.
 * `bool Available`  
 The flag that the provider is available to be loaded and used. This should not be `true` unless it's a `release` built library, and is finished and safe for using.
-* `string SearchBaseUrl`  
-The base URL for a Search URL. This may not be implemented in the release build due to some concerns.
+* `string BasePostUrl`  
+The base URL for a post URL that contains "{0}" for the Post ID.
+* `string `BaseSearchUrl`  
+The base URL for a Search URL that contains the "{0}" for the tags to be formatted in.
 
 ### Methods
-* `string[] GetPostTags(string, IOffendingTagProvider.ApiDownload delegate string(string))`  
-The main method that is called for the provider to get the API data. The provider should only work with the tags from the API to return to the callee.
-* `GetPostId(string)`  
+* `string[] GetPostTags(string)`  
+The method that parses the `string` JSON and returns a string array of the tags for that post.
+* `string GetPostId(string)`  
 The helper method to get the ID of the post for the main form to handle with. It's passed to `GetPostTags(...)`.
 
 ### Delegates
