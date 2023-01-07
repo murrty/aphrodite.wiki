@@ -5,9 +5,9 @@ The file designation is a term used by aphrodite to determine if a file has been
 
 Clean (Not filtered)  
 Graylisted (Light filter)  
-Blacklisted (Heavy filter)  
-BlackGraylisted (Heavier filter)  
-Never Download (Heaviest filter)  
+Blacklisted (Moderate filter)  
+BlackGraylisted (Heavy filter)  
+Never Download (Extreme filter)  
 Undesired (Not filtered, see below)
 
 ## Clean
@@ -104,15 +104,17 @@ Disabling tags is as simple as adding a hyphen `-` character to the start of the
 
 This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
 
-If a regex requires a specific mark at the start of the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the specific mark, it has to be the first character of the tag. This applies to user-created regex strings as well, the hyphen must be before the tilde to disable that tag.
+If a regex requires a specific prefix for the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the prefix, it has to be the first character of the tag. This applies to user-created regex strings as well, the hyphen must be before the tilde to disable that regex tag.
 
-|wildcard tag|status|
+|regex tag|status|
 |-|-|
-|`(this)_wildcard_tag_is_enabled*`|The tag will be loaded and generated.|
-|`-(this)_wildcard_tag_is_disabled*`|The tag will not be loaded nor generated.|
-|`(-this)_wildcard_tag_is_enabled*`|The tag will be loaded and generated, notice the parenthesis quantifier before the hyphen.|
-|`-!()(this)_wildcard_tag_is_disabled`|The tag will not be loaded and generated, notice the only-parenthesis quantifier after the hyphen.|
-|`!()-(this)_wildcard_tag_is_enabled`|The tag will be loaded and generated, notice the only-parenthesis quantifier before the hyphen.|
+|`(this)_regex_tag_is_enabled*`|The tag will be loaded and generated.|
+|`-(this)_regex_tag_is_disabled*`|The tag will not be loaded nor generated.|
+|`(-this)_regex_tag_is_enabled*`|The tag will be loaded and generated, notice the parenthesis quantifier before the hyphen.|
+|`-!()(this)_regex_tag_is_disabled`|The tag will not be loaded and generated, notice the only-parenthesis quantifier after the hyphen.|
+|`!()-(this)_regex_tag_is_enabled`|The tag will be loaded and generated, notice the only-parenthesis quantifier before the hyphen.|
+|`~this.?regex_tag(?!-)_is_enabled|The tag will be loaded.|
+|`-~this.?regex_tag(?!-)_is_disabled)`|The tag will not be loaded.|
 
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
@@ -140,9 +142,9 @@ Resets the tag filter list, by removing all tags.
 # Arguments
 Tag filters that get modified through an argument while a instance of aphrodite is running will **not** update the filter used by that instance. Be sure to restart the application to re-apply the tags.
 
-# Tag scanner (offending tags checker)
-This function is available for any participating providers that implement a IOffendingTagProvider instance. The provider is only tasked with returning a tag array with all the tags available on the post, and aphrodite will scan it and display the filtered tags in their respective filter list. It is very useful for people with large filtered tag lists.
+# Tag scanner (posts filtered tags checker)
+This function is available for any participating providers that implement a ITagScannerProvider instance. The provider is only tasked with returning a tag array with all the tags available on the post, and aphrodite will scan it and display the filtered tags in their respective filter list. It is very useful for people with large filtered tag lists.
 
-For more information about implementing, check the [Providers & Plugins](https://github.com/murrty/aphrodite/wiki/Providers-&-Plugins#ioffendingtagprovider) page.
+For more information about implementing, check the [Providers & Plugins](https://github.com/murrty/aphrodite/wiki/Providers-&-Plugins#itagscannerprovider) page.
 ***
 _The tag filtering system outlined here is information about the system on version 3.0.0 and above._
