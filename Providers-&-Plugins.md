@@ -24,7 +24,18 @@ Aphrodite is built on C# 11 and .NET Framework 4.7.2. It's recommended to use Vi
 
 You **will** need to reference `System.Runtime.Serialization` for your project, as the way JSON is serialized and deserialized is using `System.Runtime.Serilization.Json.DataContractJsonSerializer`. Be sure to use `Edit -> Paste Special -> Paste JSON as Classes` available in Visual Studio 2022 to easily create API-ready classes, marking all classes with the `DataContract` attribute, as well as marking all properties/fields that are serialized with the `DataMember(Name="")` attribute. I won't give you a tutorial on how to use `DataContractJsonSerializer`, but it's pretty easy. Your classes MUST inherit `aphrodite.Post` in order to be applicable to be used.
 
-Your API classes do not need to have all the API data deserialized. Anything that gets deserialized will be serialized and saved with the download info.
+Additionally to the `DataMember` attribute, you will need to set a custom `Api` attribute to specific members to gather data for the provider. The following `ApiValue` values are required:
+
+* `DownloadUrl`
+* `Extension`
+* `PostId`
+* `Rating`
+* `Tags`, not required but extremely recommended.
+* `PoolOrderedPostIds`
+* `PoolSingleApiParse`
+* `PoolPageCount`
+
+The rest of the `ApiValue` values are optional, but it's recommended to fill in as much of the values as possible. Some boorus may not have all the data that is there, so you can skip them.
 
 The info below should help you understand what you should expect when building a provider.
 
