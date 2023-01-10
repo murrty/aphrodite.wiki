@@ -17,6 +17,19 @@ Finally, your provider should be as hands-off to the main application as possibl
 
 _You should create your own logic to parse & save. Although the internal e621 providers can be used as a reference for what you should do, do NOT use it as a copy/paste for your own provider._
 
+## Requirements for developing a provider
+I tried to make developing a provider as easy as possible, and hopefully it's as simple as possible.
+
+Aphrodite is built on C# 11 and .NET Framework 4.7.2. It's recommended to use Visual Studio 2022 17.4, a higher version, or any IDE that supports C# 11 and .NET Framework 4.7.2 to build for the compiler flags and runtime additions to work properly. All in all, that will be all that is required to develop a provider. To debug your provider, you can use a build of Aphrodite to verify and test outputs.
+
+You **will** need to reference `System.Runtime.Serialization` for your project, as the way JSON is serialized and deserialized is using `System.Runtime.Serilization.Json.DataContractJsonSerializer`. Be sure to use `Edit -> Paste Special -> Paste JSON as Classes` available in Visual Studio 2022 to easily create API-ready classes, marking all classes with the `DataContract` attribute, as well as marking all properties/fields that are serialized with the `DataMember(Name="")` attribute. I won't give you a tutorial on how to use `DataContractJsonSerializer`, but it's pretty easy. Your classes MUST inherit `aphrodite.Post` in order to be applicable to be used.
+
+Your API classes do not need to have all the API data deserialized. Anything that gets deserialized will be serialized and saved with the download info.
+
+The info below should help you understand what you should expect when building a provider.
+
+(Notice: `Json.Net` may take over `DataContractJsonSerializer` after more practice is made. It's not happening now due to the fact I wish to maintain as low of a size as possible, but the switch over may occur in the future.)
+
 ## IProvider
 The default provider interface. It is not used generally for much, but every provider (aside from `ICustomProvider`) implement this interface, and it's methods and values.
 
@@ -40,8 +53,6 @@ The amount of posts that will appear per-page on the API. Image downloads, and s
 If the booru has a DateTime object, this should be the format of that value. Unix epoch timestamps are not currently supported.
 * `bool SupportsFileSizes`  
 The flag for the downloader to display a total download size, if the API contains a value for the file size for each file.
-* `bool Available`  
-The flag that the provider is available to be loaded and used. This should not be `true` unless it's a `release` built library, is finished, and safe for using.
 
 ### Methods
 * `void Initialize()`  
