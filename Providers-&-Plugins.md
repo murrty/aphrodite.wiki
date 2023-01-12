@@ -31,12 +31,12 @@ In addition to JSON-based attributes, you will need to specify special `PostApi`
 * `ArtistTagsArray` -> A `string[]` that contains string-values of artist(s) for that post.
 * `Author` -> A `string` of the ID or Username of the person who uploaded the post.
 * `DownloadUrl` -> A `string` of the URL to download the file. This isn't required because some boorus may hide the URL but it may still be accessible. Providers will be able to fix this before parsing begins for that post.
-* `Extension`! -> A `string` of the extension of the file. This will be trimmed before being used.
+* ! `Extension` -> A `string` of the extension of the file. This will be trimmed before being used.
 * `FavoriteCount` -> An `int?` of the amount of favorites on the post.
 * `FileSize` -> A `long` of the size of the file (in bytes). If your booru does not support it, you can just return 0.
 * `FileHash` -> A `string` of the has of the file, MD5, SHA1, etc...
-* `PostId`! -> A `uint` of the ID of the post.
-* `Rating`! -> A `string` of the rating of the post. This should follow suit for the booru provided.
+* ! `PostId` -> A `uint` of the ID of the post.
+* ! `Rating` -> A `string` of the rating of the post. This should follow suit for the booru provided.
 * `Score` -> A `int?` of the total score for the post.
 * `ScoreUp` -> A `int?` of the total positive score for the post.
 * `ScoreDown` -> A `int?` of the total negative score for the post.
