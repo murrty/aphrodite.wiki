@@ -22,24 +22,38 @@ I tried to make developing a provider as easy as possible, and hopefully it's as
 
 Aphrodite is built on C# 11 and .NET Framework 4.7.2. It's recommended to use Visual Studio 2022 17.4, a higher version, or any IDE that supports C# 11 and .NET Framework 4.7.2 to build for the compiler flags and runtime additions to work properly. All in all, that will be all that is required to develop a provider. To debug your provider, you can use a build of Aphrodite to verify and test outputs.
 
-You **will** need to reference `System.Runtime.Serialization` for your project, as the way JSON is serialized and deserialized is using `System.Runtime.Serilization.Json.DataContractJsonSerializer`. Be sure to use `Edit -> Paste Special -> Paste JSON as Classes` available in Visual Studio 2022 to easily create API-ready classes, marking all classes with the `DataContract` attribute, as well as marking all properties/fields that are serialized with the `DataMember(Name="")` attribute. I won't give you a tutorial on how to use `DataContractJsonSerializer`, but it's pretty easy. Your classes MUST inherit `aphrodite.Post` in order to be applicable to be used.
+Both `System.Runtime.Serialization.Json.DataContractJsonSerializer` and `Json.Net` are used for serializing and deserializing. I suggest referencing `System.Runtime.Serialization` and using the `DataContract`, `DataMember`, and `IgnoreDataMember` attributes within that assembly, but you may stick with only using `Json.Net` attributes if you wish.
 
-Additionally to the `DataMember` attribute, you will need to set a custom `Api` attribute to specific members to gather data for the provider. The following `ApiValue` values are required:
+In addition to JSON-based attributes, you will need to specify special `PostApi` and `PoolApi` attributes for `Post`-derived classes and `Pool`-derived classes.
 
-* `DownloadUrl`
-* `Extension`
-* `PostId`
-* `Rating`
-* `Tags`, not required but extremely recommended.
-* `PoolOrderedPostIds`
-* `PoolSingleApiParse`
-* `PoolPageCount`
+`PostApi` is used to find Properties within your `Post` class. This attribute is first-come first-serve, whichever property that has a `PostApiValue` first will be the property that is for that value. There are some require properties for this attribute or the provider will not function. Any value marked with a `!` is required.
 
-The rest of the `ApiValue` values are optional, but it's recommended to fill in as much of the values as possible. Some boorus may not have all the data that is there, so you can skip them.
+* `ArtistTagsArray` -> A `string[]` that contains string-values of artist(s) for that post.
+* `Author` -> A `string` of the ID or Username of the person who uploaded the post.
+* `DownloadUrl` -> A `string` of the URL to download the file. This isn't required because some boorus may hide the URL but it may still be accessible. Providers will be able to fix this before parsing begins for that post.
+* `Extension`! -> A `string` of the extension of the file. This will be trimmed before being used.
+* `FavoriteCount` -> An `int?` of the amount of favorites on the post.
+* `FileSize` -> A `long` of the size of the file (in bytes). If your booru does not support it, you can just return 0.
+* `FileHash` -> A `string` of the has of the file, MD5, SHA1, etc...
+* `PostId`! -> A `uint` of the ID of the post.
+* `Rating`! -> A `string` of the rating of the post. This should follow suit for the booru provided.
+* `Score` -> A `int?` of the total score for the post.
+* `ScoreUp` -> A `int?` of the total positive score for the post.
+* `ScoreDown` -> A `int?` of the total negative score for the post.
+* `AllTagsArray` -> A `string[]` of all the tags for the post. Highly recommended to have this.
 
-The info below should help you understand what you should expect when building a provider.
+`Pool` classes require a class-specific attribute `PoolTypeAttribute` which will determine if the pool requires multiple api downloads to parse. This is required or the provider will not load.
 
-(Notice: `Json.Net` may take over `DataContractJsonSerializer` after more practice is made. It's not happening now due to the fact I wish to maintain as low of a size as possible, but the switch over may occur in the future.)
+* `SingleParse` -> The pool has all required post data within the pool API.
+* `MultiParse` -> The pool needs to download more API pages to parse the posts within the pool.
+
+Finally, the `PoolApiAttribute` is for Properties in the `Pool` class, akin to the `PostApiAttribute`. All of the values are required (conditionally, one can be excluded).
+
+* `Name` -> The `string` name of the pool.
+* `Posts` -> The `Post[]` of all the posts within the pool, if `PooType` is set to `SingleParse` this will be required. Otherwise, it can be ignored.
+* `Deleted` -> The `bool` of whether the pool was deleted. Some boorus may delete pools but not the files, so this should be used per-booru. Do your research.
+* `OrderedPostIds` -> The `uint[]` of the post IDs in chronological order.
+* `PageCount` -> The `int` of the amount of posts within the pool, in total. If this is wrong, it may affect the `MultiParse` type boorus.
 
 ## IProvider
 The default provider interface. It is not used generally for much, but every provider (aside from `ICustomProvider`) implement this interface, and it's methods and values.
