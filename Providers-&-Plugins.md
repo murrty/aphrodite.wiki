@@ -41,7 +41,7 @@ In addition to JSON-based attributes, you will need to specify special `PostApi`
 * `ScoreUp` -> A `int?` of the total positive score for the post.
 * `ScoreDown` -> A `int?` of the total negative score for the post.
 * `AllTagsArray` -> A `string[]` of all the tags for the post. Highly recommended to have this.
-* ?`Root` -> A `Post` or `Post[]` that represents the post object or array within a post search object. See #RootPost for information on when to use this.
+* ?`Root` -> A `Post` or `Post[]` that represents the post object or array within a post search object. See #PostRoot for information on when to use this.
 
 `Pool` classes require a class-specific attribute `PoolTypeAttribute` which will determine if the pool requires multiple api downloads to parse. This is required or the provider will not load.
 
