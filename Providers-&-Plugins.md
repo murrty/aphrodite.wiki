@@ -76,7 +76,7 @@ Let's say, for example, your booru returns an api like this:
 You would have to implement a class that can handle that object itself, since it's the object that holds that value. If the posts are within a sub-object (or sub-sub object, or even more layered), you can add a getter property for the nested post object or array, since the attribute only scans the object itself and not sub-objects.
 
 Your post root class would need to inherit the `PostRoot` class for it to catch on properly, and then implement a Post array or object property. For example:
-```
+```cs
 public sealed class BooruPostData : PostRoot {
     [PostApi(PostApiValue.Root)]
     public Post[] PostData { get; }
