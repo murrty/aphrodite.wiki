@@ -13,7 +13,7 @@ The following GUIDs are not allowed to be used:
 * `00000000-0000-0000-0000-000000000000` -> The default GUID. Defers to the default provider selected by the user.
 * `0fb5a737-ea09-4615-8048-0dc2bacede18` -> aphrodites GUID. Defers to the internal e621 provider.
 
-_You should create your own logic to parse & save. Although the internal e621 providers can be used as a reference for what you should do, do NOT use it as a copy/paste for your own provider._
+_Although the internal e621 providers can be used as a reference for what you should do, do NOT use it as a copy/paste for your own provider._
 
 ## Requirements for developing a provider
 I tried to make developing a provider as easy as possible, and hopefully it's as simple as possible.
