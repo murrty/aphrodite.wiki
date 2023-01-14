@@ -26,6 +26,7 @@ Aphrodite is built on C# 11 and .NET Framework 4.7.2. It's recommended to use Vi
 
 In addition to JSON-based attributes, you will need to specify special `PostApi` and `PoolApi` attributes for `Post`-derived classes and `Pool`-derived classes.
 
+### Posts & PostApiAttribute
 `PostApi` is used to find Properties within your `Post` class. This attribute is first-come first-serve, whichever property that has a `PostApiValue` first will be the property that is for that value. There are some require properties for this attribute or the provider will not function. Any value marked with a `!` is required, any value marked with `?` is a conditional requirement.
 
 * `ArtistTagsArray` -> A `string[]` that contains string-values of artist(s) for that post.
@@ -43,6 +44,7 @@ In addition to JSON-based attributes, you will need to specify special `PostApi`
 * `AllTagsArray` -> A `string[]` of all the tags for the post. Highly recommended to have this.
 * ?`Root` -> A `Post` or `Post[]` that represents the post object or array within a post search object. See #PostRoot for information on when to use this.
 
+### Pools, PoolTypeAttribute, and PoolApiAttribute
 `Pool` classes require a class-specific attribute `PoolTypeAttribute` which will determine if the pool requires multiple api downloads to parse. This is required or the provider will not load.
 
 * `SingleParse` -> The pool has all required post data within the pool API data.
@@ -56,21 +58,29 @@ The `PoolApiAttribute` is for Properties in the `Pool` class, akin to the `PostA
 * !`OrderedPostIds` -> The `uint[]` of the post IDs in chronological order.
 * !`PageCount` -> The `int` of the amount of posts within the pool, in total. If this is wrong, it may affect the `MultiParse` type boorus.
 
+### ApiSerializedFormatAttribute with JSON and XML APIs
+By default, the parser will automatically parse JSON. If the booru API only has XML, you can specify a `ApiSerializedFormat` attribute on a `Pool` or `Post` inherited class, and you can choose between `ApiSerializedFormat.JSON` and `ApiSerializedFormat.XML`. You don't have to specify `ApiSerializedFormatAttribute` and `ApiSerializeFormat.JSON` if the API is formatted with JSON, it's just there for brevity.
+
+If `ApiSerializedFormat.XML` is specified, it will attempt to convert the XML into a JSON string and use that. You can get the XML-to-JSON string that the API sees by using `XmlConversion.XmlToJson(string)`. The XML converter is derived from another implementation online, but was modified to handle value types such as ints and bools.
+
 ### PostRoot
 Some boorus may have a "special" way of returning API data, in which it gives you an object of an array of posts instead of just an array of posts. This is annoying, and it is supported for fixing.
 
 Let's say, for example, your booru returns an api like this:
 ```
 {
-    Post: ... (array or object)
+    Post:... (array or object)
 }
 ```
 
 You would have to implement a class that can handle that object itself, since it's the object that holds that value. If the posts are within a sub-object (or sub-sub object, or even more layered), you can add a getter property for the nested post object or array, since the attribute only scans the object itself and not sub-objects.
 
-Your post root class would need to inherit the `PostRoot` class for it to catch on properly. For example:
+Your post root class would need to inherit the `PostRoot` class for it to catch on properly, and then implement a Post array or object property. For example:
 ```
-public sealed class BooruPostData : PostRoot { ...
+public sealed class BooruPostData : PostRoot {
+    [PostApi(PostApiValue.Root)]
+    public Post[] PostData { get; }
+    ...
 ```
 
 ### The end goal
