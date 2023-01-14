@@ -10,21 +10,17 @@ Providers also have the option to create their own userscript for the booru of t
 All providers are required to have a valid GUID associated with it, and that it is a unique GUID. GUIDs are used to identify providers, and if the GUID is invalid or not present, the provider will not be loaded.
 
 The following GUIDs are not allowed to be used:
-* `00000000-0000-0000-0000-000000000000` -> An invalid GUID, which is the default value. Defers to the internal e621 provider.
+* `00000000-0000-0000-0000-000000000000` -> The default GUID. Defers to the default provider selected by the user.
 * `0fb5a737-ea09-4615-8048-0dc2bacede18` -> aphrodites GUID. Defers to the internal e621 provider.
-
-Finally, your provider should be as hands-off to the main application as possible. The program will call the provider when it requires data, but the provider should only call the program for the tag filtering system and saving the infos.
 
 _You should create your own logic to parse & save. Although the internal e621 providers can be used as a reference for what you should do, do NOT use it as a copy/paste for your own provider._
 
 ## Requirements for developing a provider
 I tried to make developing a provider as easy as possible, and hopefully it's as simple as possible.
 
-Aphrodite is built on C# 11 and .NET Framework 4.7.2. It's recommended to use Visual Studio 2022 17.4, a higher version, or any IDE that supports C# 11 and .NET Framework 4.7.2 to build for the compiler flags and runtime additions to work properly. All in all, that will be all that is required to develop a provider. To debug your provider, you can use a build of Aphrodite to verify and test outputs.
+Aphrodite is built on C# 11 and .NET Framework 4.7.2. It's recommended to use Visual Studio 2022 17.4, a higher version, or any IDE that supports C# 11 and .NET Framework 4.7.2 to build for the compiler flags and runtime additions to work properly. All in all, that will be all that is required to develop a provider. To debug your provider, you can use the debug configuration of aphrodite.
 
-`Json.Net` is used for serializing and deserializing. The way the internal classes serialize and deserialize is through `DataContract` and `DataMember`. Until a way `DataContractJsonSerializer` can handle inherited classes is found, this will be an additionall ~600kb size increase.
-
-In addition to JSON-based attributes, you will need to specify special `PostApi` and `PoolApi` attributes for `Post`-derived classes and `Pool`-derived classes.
+Currently, `json.net` is used for serializing and deserializing with a desire to revert back to using `DataContractJsonSerializer`. Your classes should use `DataContract` and `DataMember` attributes instead of json.net specific attributes for compatibility with `DataContractJsonSerializer` if it changes back to that system. The attributes are available in the `System.Runtime.Serialization` assembly. In addition to JSON-based attributes, you will need to specify attributes for `Pool` and `Post` derived classes used by the parse and the provider system.
 
 ### Posts & PostApiAttribute
 `PostApi` is used to find Properties within your `Post` class. This attribute is first-come first-serve, whichever property that has a `PostApiValue` first will be the property that is for that value. There are some require properties for this attribute or the provider will not function. Any value marked with a `!` is required, any value marked with `?` is a conditional requirement.
@@ -221,13 +217,6 @@ The helper method to get the ID of the post for the main form to handle with. It
 ## ICustomProvider
 Custom providers are not supported quite yet, due to concerns. I will hopefully find a way to solve those concerns, so I can remove the InkBunny and Imgur downloader from the main application and have them be their own custom provider. Until then, this section will remain as is.
 
-## Tag filtering
-aphrodite will handle tag filtering for your provider, using the [tag filtering system](https://github.com/murrty/aphrodite/wiki/Tag-filtering-system).
-
-Your provided booru must either conform to the `DanBooru` tagging style, or you must account for `spaces in tags` by replacing them `with_underscores` per file.
-
-When you are ready to get the designation of the parsed post, use `TagFilters.GetDesignation(...)` to retrieve the designation.
-
 ## Arguments
 aphrodite will forward any arguments to your provider if the GUID is to the right of the argument id. Currently, `tags`, `pages`, `pools`, and `image` are supported for forwarding, while `poolwishlist` will continue to be handled by aphrodite.
 
@@ -236,9 +225,6 @@ When using arguments with providers, make sure users can access them by followin
 The pool wishlist is supported by using `poolwl:<your GUID> <pool url> [pool name]`. The pool URL is required, while the pool name is optional. If no pool name is given, the name will be saved as `empty pool name`.
 
 Finally, arguments with spaces `should` `be` `"in doubble-quotes"`. If you require using double-quotes, you can `\"escape\"` them or use the internal double-quote marker `{{%DQ%}}`. If you require that marker for other purposes, it is up to you to work around it.
-
-## Json and XML
-aphrodite uses `DataContractJsonSerializer` to serialize and deserialize. If your provider uses XML, you can use the `string.XmlToJsonDeserialize(string)` method to convert it to a JSON object and then deserialize. You can use `string XmlConversion.XmlToJson(string)` to get a string version of the Json to paste as a json class.
 
 ## Hosting your provider
 aphrodite will host the provider, if you wish to push it to the repo. However, issues opened regarding your provider will be marked as `invalid`. If you wish to handle issues, you can open your own repo and either open a new issue asking to be added to the wiki, or if it's supported, open a wiki edit pull request to add yours to the list.
