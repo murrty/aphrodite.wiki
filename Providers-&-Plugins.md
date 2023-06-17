@@ -33,7 +33,7 @@ Currently, `json.net` is used for serializing and deserializing with a desire to
 * `FileSize` -> A `long` of the size of the file (in bytes). If your booru does not support it, you can just return 0.
 * `FileHash` -> A `string` of the has of the file, MD5, SHA1, etc...
 * ! `PostId` -> A `uint` of the ID of the post.
-* ! `Rating` -> A `string` of the rating of the post. This should follow suit for the booru provided.
+* ! `Rating` -> A `string` of the rating of the post. This should follow suit for the booru provided. DanBooru providers return "e" or "explicit", "q" or "questionable", and "s" or "safe". Philomena providers return "e" or "explicit", "m" or "mature", "q" or "questionable", "su" or "suggestive", and "s" or "safe". Any booru that breaks tradition must be handled in it's own provider class to correct the changes.
 * `Score` -> A `int?` of the total score for the post.
 * `ScoreUp` -> A `int?` of the total positive score for the post.
 * `ScoreDown` -> A `int?` of the total negative score for the post.
