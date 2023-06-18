@@ -123,11 +123,11 @@ The name of the output folder that the downloader will save the files to. I usua
 The amount of posts that will appear per-page on the API. Image downloads, and some pool boorus will not require this value.
 * `bool SupportsFileSizes`  
 The flag for the downloader to display a total download size, if the API contains a value for the file size for each file.
-* `string BasePageApiUrl`  
+* `string BaseTagsPageApiUrl`  
 The base url for the API page for a page that the user usually sees. This should not have a changed posts-per-page query string. The following format parameters are required:
     * `{0}` -> The requested page number.
     * `{1}` -> The tags that are included with the page.
-* `string BasePageApiUrlPageOnly`  
+* `string BasePageApiUrl`  
 The This is the same as above, but it does not include the tags format parameter.
 The flag for the downloader to display a total download size, if the API contains a value for the file size for each file.
 * `bool ApiPageZeroIndex`  
@@ -167,10 +167,11 @@ The amount of posts that will appear per-page on the API. Image downloads, and s
 * `bool SupportsFileSizes`  
 The flag for the downloader to display a total download size, if the API contains a value for the file size for each file.
 * `string BasePoolSearchApiUrl`  
-The base URL for multiparse pools that will be repeatedly downloaded. This 3 format parameters:
+The base URL for Multi-Parse pools that will download additional information from APIs, like the tag downloader. This 3 format parameters:
     * `{0}` -> The pool post search query string, for posts within that pool only. This will be replaced with the pool id.
     * `{1}` -> The page number query string.
     * `{2}` -> The posts per page query string.
+If your provider does not require Multi-Parsing then this property will not be accessed.
 * `bool ApiPageZeroIndex`  
 Whether the API uses zero-based indexing for pages.
 
