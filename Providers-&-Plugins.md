@@ -41,7 +41,7 @@ Currently, `json.net` is used for serializing and deserializing with a desire to
 * ?`PostParent` -> A `Post` or `Post[]` that represents the post object or array within a post search object. See #PostRoot for information on when to use this.
 
 ### Pools, PoolTypeAttribute, and PoolApiAttribute
-`Pool` classes require a class-specific attribute `PoolTypeAttribute` which will determine if the pool requires multiple api downloads to parse. This is required or the provider will not load.
+`IPoolProvider` classes require a class-specific attribute `PoolTypeAttribute` which will determine if the pool requires multiple API downloads to parse.
 
 * `SingleParse` -> The pool has all required post data within the pool API data.
 * `MultiParse` -> The pool needs to download more API pages to parse the posts within the pool.
@@ -55,7 +55,7 @@ The `PoolApiAttribute` is for Properties in the `Pool` class, akin to the `PostA
 * !`PageCount` -> The `int` of the amount of posts within the pool, in total. If this is wrong, it may affect the `MultiParse` type boorus.
 
 ### ApiSerializedFormatAttribute with JSON and XML APIs
-By default, the parser will automatically parse JSON. If the booru API only has XML, you can specify a `ApiSerializedFormat` attribute on a `Pool` or `Post` inherited class, and you can choose between `ApiSerializedFormat.JSON` and `ApiSerializedFormat.XML`. You don't have to specify `ApiSerializedFormatAttribute` and `ApiSerializeFormat.JSON` if the API is formatted with JSON, it's just there for brevity.
+`IProvider` classes (all of them) require this attribute to be set to a value. You can choose between `ApiSerializedFormat.JSON` and `ApiSerializedFormat.XML`. `ApiSerializedFormat.XML` will convert the API to JSON and use that instead of XML parsing.
 
 If `ApiSerializedFormat.XML` is specified, it will attempt to convert the XML into a JSON string and use that. You can get the XML-to-JSON string that the API sees by using `XmlConversion.XmlToJson(string)`. The XML converter is derived from another implementation online, but was modified to handle value types such as ints and bools.
 
@@ -244,6 +244,11 @@ The frontend url for the tag search site.
 ### Methods
 * `string GetPostId(string)`  
 The helper method to get the ID of the post for the main form to handle with. It's passed to `GetPostTags(...)`.
+
+## IProviderDebugger
+This will help debug your provider by offering a few tools that may be used during downloads. It also optionally allows your provider to run its own function to help you with debugging. Any debugging providers will load during startup.
+
+Release builds will not display any debugger forms.
 
 ## ICustomProvider
 Custom providers are not supported quite yet, due to concerns. I will hopefully find a way to solve those concerns, so I can remove the InkBunny and Imgur downloader from the main application and have them be their own custom provider. Until then, this section will remain as is.
