@@ -130,6 +130,8 @@ The base url for the API page for a page that the user usually sees. This should
 * `string BasePageApiUrlPageOnly`  
 The This is the same as above, but it does not include the tags format parameter.
 The flag for the downloader to display a total download size, if the API contains a value for the file size for each file.
+* `bool ApiPageZeroIndex`  
+Whether the API uses zero-based indexing for pages.
 * `bool SupportsPageDownload`  
 Whether the provider supports downloading single pages from the API. In general, most `tag` providers do have support for this, but the program does extra logic for page downloads to ensure it's successful.
 
@@ -169,6 +171,8 @@ The base URL for multiparse pools that will be repeatedly downloaded. This 3 for
     * `{0}` -> The pool post search query string, for posts within that pool only. This will be replaced with the pool id.
     * `{1}` -> The page number query string.
     * `{2}` -> The posts per page query string.
+* `bool ApiPageZeroIndex`  
+Whether the API uses zero-based indexing for pages.
 
 ### Methods
 * `bool ValidId(string)`  
