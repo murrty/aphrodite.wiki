@@ -38,7 +38,7 @@ Currently, `json.net` is used for serializing and deserializing with a desire to
 * `ScoreUp` -> A `int?` of the total positive score for the post.
 * `ScoreDown` -> A `int?` of the total negative score for the post.
 * `AllTagsArray` -> A `string[]` of all the tags for the post. Highly recommended to have this.
-* ?`Root` -> A `Post` or `Post[]` that represents the post object or array within a post search object. See #PostRoot for information on when to use this.
+* ?`PostParent` -> A `Post` or `Post[]` that represents the post object or array within a post search object. See #PostRoot for information on when to use this.
 
 ### Pools, PoolTypeAttribute, and PoolApiAttribute
 `Pool` classes require a class-specific attribute `PoolTypeAttribute` which will determine if the pool requires multiple api downloads to parse. This is required or the provider will not load.
@@ -59,24 +59,50 @@ By default, the parser will automatically parse JSON. If the booru API only has 
 
 If `ApiSerializedFormat.XML` is specified, it will attempt to convert the XML into a JSON string and use that. You can get the XML-to-JSON string that the API sees by using `XmlConversion.XmlToJson(string)`. The XML converter is derived from another implementation online, but was modified to handle value types such as ints and bools.
 
-### PostRoot
-Some boorus may have a "special" way of returning API data, in which it gives you an object of an array of posts instead of just an array of posts. This is annoying, and it is supported for fixing.
+### PostParent
+Some boorus may have a "special" way of returning API data, in which it gives you an object of an array of posts instead of just an array of posts. This is annoying but easily handled.
 
-Let's say, for example, your booru returns an api like this:
-```
+Let's say, for example, your booru API returns like this:
+```json
 {
-    Post:... (array or object)
+    "post(s)": [
+        ...
+    ]
 }
 ```
 
 You would have to implement a class that can handle that object itself, since it's the object that holds that value. If the posts are within a sub-object (or sub-sub object, or even more layered), you can add a getter property for the nested post object or array, since the attribute only scans the object itself and not sub-objects.
 
-Your post root class would need to inherit the `PostRoot` class for it to catch on properly, and then implement a Post array or object property. For example:
+Your post root class would need to inherit the `PostParent` class for it to catch on properly, and then implement a Post array or object property. For example:
 ```cs
-public sealed class BooruPostData : PostRoot {
-    [PostApi(PostApiValue.Root)]
+public sealed class BooruPostData : PostParent {
+    [PostApi(PostApiValue.PostParent)]
     public Post[] PostData { get; }
-    ...
+}
+```
+
+But, if for some ungodly reason it's even farther nested like this:
+```json
+{
+    "data": {
+        "post(s)": {
+            ...
+        }
+    } 
+}
+```
+You can have the parent class return the sub-objects array, and it can be as deep as required as long as the root parent has the array to return.
+```cs
+public sealed class BooruPostData : PostParent {
+    public SubObject Data { get; }
+
+    [PostApi(PostApiValue.PostParent)]
+    public Post[] Posts => Data.PostData;
+}
+
+public sealed class SubObject {
+    public Post[] PostData { get; }
+}
 ```
 
 ### The end goal
