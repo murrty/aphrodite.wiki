@@ -134,7 +134,7 @@ If the booru has a DateTime object, this should be the format of that value. Uni
 * `void Initialize()`  
 Loads the provider instance, and runs any necessary code to make the provider work.
 * `void PrepareDownloadClient(HttpClientAddons)`  
-Occurs when the download client of the download instance is created. This will allow you to add required data to the client before it is used. It currently only allows cookies to be added.
+Occurs when the download client of the download instance is created. This will allow you to add certain required data to the client before it is used. It will expose the `DefaultRequestHeaders` to the provider so it can change anything specific.
 
 ## ITagProvider
 The provider that is used for downloading files using tags. It's the main attraction.
