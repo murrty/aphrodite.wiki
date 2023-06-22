@@ -129,6 +129,10 @@ The base URL that will be used to connect to the frontend of the booru, with the
     * `{1}` must be the page number, if the provider is a `ITagProvider`.
 * `string DateTimeFormat`  
 If the booru has a DateTime object, this should be the format of that value. Unix epoch timestamps are not currently supported.
+* `Type PostType`  
+The `typeof` for the `Post` object that the provider is used with.
+* `Type PostParentType`  
+The `typeof` for the `PostParent` object that contains the nested `Post` or `Post[]` objects. If this is null, it is assumed that the API simply returns an array of `PostType`.
 
 ### Methods
 * `void Initialize()`  
@@ -200,6 +204,8 @@ The base URL for Multi-Parse pools that will download additional information fro
 If your provider does not require Multi-Parsing then this property will not be accessed.
 * `bool ApiPageZeroIndex`  
 Whether the API uses zero-based indexing for pages.
+* `Type PoolType`  
+The `typeof` for the `Pool` class that the provider handles.
 
 ### Methods
 * `bool ValidId(string)`  
@@ -234,12 +240,20 @@ Returns `true` if the `NewPost` is newer than `ExistingPost`.
 * `bool PostReplaced(Post, Post)`  
 Returns `true` if the `NewPost` has a file that replaced a previous version compared to `ExistingPost`.
 
-## ITagScannerProvider
-This provider was created for a simple way to check individual posts that may have been filtered that the user wishes to NOT have lost. It doesn't overwrite the tag filters and it doesn't download the images, only the API data.
+## IPostScannerProvider
+This provider was created for a simple way to check individual posts that may have been filtered that the user wishes to NOT have lost. It doesn't overwrite the tag filters and it doesn't download the images, only the API data. While it requires the `PostApiValue.AllTagsArray` to be defined, it also may include support for post comments in the future.
 
 ### Properties
 * `string BaseFrontendTagSearchUrl`  
 The frontend url for the tag search site.
+* `string BaseApiCommentsUrl`  
+The api url for the posts comments, which is only used when `CommentsApiValue.Separate` is set on the provider class.
+* `string BaseFrontendCommentsUrl`  
+The frontend url for viewing the comments of the post.
+* `Type CommentsType`  
+The `typeof` for the `Comments` class, which contains the details of a comment.
+* `Type CommentsParentType`  
+The `typeof` for the `CommentsParent` class which contains the array of comments, if the comments are returned as a nested array.
 
 ### Methods
 * `string GetPostId(string)`  
