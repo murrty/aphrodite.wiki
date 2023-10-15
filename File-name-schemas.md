@@ -1,9 +1,12 @@
 File name schemas are a way for users to customize their downloads. There are some drawbacks to having more details within the file name schema, that I wish to outline before getting into the valid values you can use.
 
 # Forewarning
-Downloading (as of v3.0.0) checks for inconsistent files by the file names, which means files that have dynamic values (favorite count, rating, score, etc) will interfere with this inconsistent checking system. While I added the values to be optional for people to use, **downloads that have dynamic values in the file name schema should not be re-downloaded**, until a better system is introduced.
+Downloading (as of v3.0.0) checks for inconsistent files by the file names, which means files that have dynamic values (favorite count, rating, score, etc) will interfere with this inconsistent checking system. While I added the values to be optional for people to use, **downloads that have dynamic values in the file name schema with no unique identifier should not be re-downloaded**.
 
-Additionally, file names can have large lengths in names. It's recommended that the selected download path is very short, to compensate for Windows' 255 character filename limit. Until a way to bypass this (even on Windows 7) is available, this should also be taken into account.
+Additionally, file names can have large lengths in names. It's recommended that the selected download path is very short, to compensate for Windows' 255 character filename limit.
+
+# Global & provider-specific schemas
+aphrodite supports global and provider-specific schemas, to allow you to specify schemas per-provider. If some provider does not have a schema value, you may have a different way to name the files from that provider.
 
 # Supported values
 |Key|Value|
@@ -32,7 +35,7 @@ _\*\*\*\*The value should be updated when re-downloading the pool. If it is not,
 ## Unsupported characters in the schema
 The following characters are not allowed in the file name schema:
 
-`\`, `/`, `:`, `*`, `?`, `"`, `<`, `>`, `|`
+`:`, `*`, `?`, `"`, `<`, `>`, `|`
 
 While backslashes `\` and forward slashes `/` are allowed, they should not be used unless you know how pathing works on Windows.
 
