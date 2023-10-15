@@ -71,7 +71,7 @@ As noted above, the tag filter system uses the `DanBooru` style of tagging, whic
 `Regex` tags are tags that support regular expression scanning. There are 2 ways to mark a tag as a regex tag:
 
 ## Standard booru wildcard
-The standard booru wildcard includes `*` as a character anywhere within the tag. By the standard, this character is designated as a "anything here", and it is known by aphrodite as a regular expression tag. The `*` character is required (currently) to determine if a tag is a booru wildcard.
+The standard booru wildcard includes `*` as a character anywhere within the tag. By the standard, this character is designated as a "anything here", and it is known by aphrodite as a regular expression tag. The `*` character is required (currently) to determine if a tag is a booru wildcard. If you want to specify this kind of regex tag, add `{` to the start and `}` to the end of the tag.
 
 Some extended options for the standard wildcard can be applied:
 
@@ -86,7 +86,7 @@ These tags automatically add the `^` and `$` metacharacters for start and end po
 You can also escape any quantifiers with a backslash `\` char.
 
 ## Absolute regex tag
-To define a regular expression tag, you must start the tag with `@{` and end it with `}`.
+To define your own regular expression, you must start the tag with `@{` and end it with `}`.
 
 An example would be `@{([0-9]+_)?eye(s)?}`, which would be a regular expression to match the following tags: `1_eye`, `2_eyes`, `eye`, and `84734294_eye`.
 
