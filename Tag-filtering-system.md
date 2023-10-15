@@ -71,7 +71,7 @@ As noted above, the tag filter system uses the `DanBooru` style of tagging, whic
 `Regex` tags are tags that support regular expression scanning. There are 2 ways to mark a tag as a regex tag:
 
 ## Standard booru wildcard
-The standard booru wildcard includes `*` as a character anywhere within the tag. By the standard, this character is designated as a "anything here", and it is known by aphrodite as a regular expression tag.
+The standard booru wildcard includes `*` as a character anywhere within the tag. By the standard, this character is designated as a "anything here", and it is known by aphrodite as a regular expression tag. The `*` character is required (currently) to determine if a tag is a booru wildcard.
 
 Some extended options for the standard wildcard can be applied:
 
@@ -91,6 +91,25 @@ To define a regular expression tag, you must start the tag with `@{` and end it 
 An example would be `@{([0-9]+_)?eye(s)?}`, which would be a regular expression to match the following tags: `1_eye`, `2_eyes`, `eye`, and `84734294_eye`.
 
 You must specify your own quantifiers and regular expression metacharacters.
+
+# Conditional tags
+These are tags that are conditionally triggered. It can include absolute tags AND wildcard tags. A tag is known by conditional if the tag line has a space ` ` in it. There are 3 types of conditional types, `Filter`, `Unless`, and `Unless-once`.
+
+* Filter  
+These are tags that have to be included in the tag list for it to be subject to filtering.
+
+* Unless  
+These are tags that a tag list must have in order to not be filtered. If there are multiple `unless` tags, then they all must be present in order for the post to not be filtered. Tags that are in the `unless` condition must include the `-` hyphen, subtract, dash, or whatever you call it char before the tag.
+
+* Unless-Once  
+These are tags that a tag list must have ONE instance of in order to not be filtered. If there are multiple `unless-once` tags, then any one of the tags may be present in order for the post to not be filtered. Tags that are in the `unless-once` condition must include the `~` tilde char before the tag.
+
+A few examples are:
+
+`fox wolf -tiger` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag.  
+`fox wolf ~tiger ~bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains either `tiger` or `bear` tags.  
+`fox wolf -tiger -bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` and `bear` tags.  
+`fox wolf -tiger ~bear ~deer` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag, and contains either `bear` or `deer` tags.
 
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
