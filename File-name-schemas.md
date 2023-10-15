@@ -44,4 +44,4 @@ Due to the nature of e621 not having a designated "file artist" tag, multiple va
 
 Any boorus that DO contain a designated "file artist" tag, this value may be static, unless the artist changes username or any other clause may cause the value to change.
 ***
-_The schema values outlined here is information about the e621 provider on version 3.0.0 and above. It is up to other providers to rename the files themselves._
+_The schema values outlined here is information about the e621 provider on version 3.0.0 and above._
