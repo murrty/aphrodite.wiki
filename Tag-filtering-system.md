@@ -3,12 +3,12 @@ The TFS (tag filtering system, aka not an actual acronym I'm going to use) is on
 # File Designation
 The file designation is a term used by aphrodite to determine if a file has been filtered out by a specific filter. The following are known file designations:
 
-Clean (Not filtered)  
-Graylisted (Light filter)  
-Blacklisted (Moderate filter)  
-BlackGraylisted (Heavy filter)  
-Never Download (Extreme filter)  
-Undesired (Not filtered, see below)
+Clean  
+Graylisted  
+Blacklisted  
+BlackGraylisted  
+Never Download  
+Undesired
 
 ## Clean
 The files with this designation are not filtered out of the main download path the user selects.
@@ -46,12 +46,20 @@ The undesired tags list was added as a makeshift filter for scanning `artist` ta
 
 Hardcoded undesired tags are written into the program:
 
+* `ai_generated`
+* `ai_generated_audio`
 * `avoid_posting`
 * `conditional_dnp`
 * `sound_warning`
+* `third-party_edit`
 * `unknown_artist_signature`
 
 Additionally, see the *schemas* page for information about the artist schema key.
+
+## Default filtered tags
+The following tags are automatically added to the `NeverDownload` filter upon first startup so people won't complain:
+
+`gore`, `guro`, `scat`, `poop`, `watersports`, `peeing`, `young`, `shota`, `loli`, `toddler`, `baby`, `diaper`, `vore`
 
 # Tagging style
 As noted above, the tag filter system uses the `DanBooru` style of tagging, which `use_underscores` instead of spaces between words. Philomena boorus support having spaces, with individual tagging having a comma between words. It is up to the provider developer to account for this, by replacing underscores with spaces.
@@ -60,61 +68,29 @@ As noted above, the tag filter system uses the `DanBooru` style of tagging, whic
 `absolute` tags are tags that are "as_is", and only need a basic comparer for determining if the tag is filtered. They are hash-based to speed up tag matching considerably. Large tag filter lists _may_ impact performance, but I have not found evidence of that yet.
 
 # Regex tags
-`regex` tags are tag that are special built for comparing a tag that may match a pattern that the quantifiers of that tag represent. They are more flexible than absolute tags and uses Regular Expression (hence "regex") to scan tags. Due to the slower nature of Regular Expression, the parsing time will likely be impacted when `regex` tags are being checked.
+`Regex` tags are tags that support regular expression scanning. There are 2 ways to mark a tag as a regex tag:
 
-Each tags will be tested before being enabled to ensure that they work. If they do not pass a basic regex test, they will not be loaded and you'll be presented with an exception window.
+## Standard booru wildcard
+The standard booru wildcard includes `*` as a character anywhere within the tag. By the standard, this character is designated as a "anything here", and it is known by aphrodite as a regular expression tag.
 
-|quantifier|effect|
-|-|-|
-`*`|Matches any character(s) of any length or nothing at all (0 - ∞)|
-|`?`|Matches any character one time or nothing at all.|
-|`(...)` \*|Optionally matches any string within the parenthesis. If no characters are in the parenthesis, this will not be included with the tag.|
+Some extended options for the standard wildcard can be applied:
 
-_\*Regex tags with only the `()` quantifier will NOT automatically load into the wildcard list, due to danbooru tags supporting parenthesis.  
-To mark wildcard tags with only that quantifier, add the only-parenthesis quantifier `!()` to the front of the tag._
+* `(...)` -> Optionally matches the character or word within the parenthesis.
+* `?` -> Wildcard matches one character.
+* `#` -> Wildcard matches a number.
 
-If any characters that denote a regex are legitimate for the tag and NOT a wildcard, you can escape the quantifier by adding a backslash before the character `\*`.
+You can add the optional quantifier to any other quantifier, for example, `(#_)tree(s)` will match `3_trees`, `1_tree`, and `384539_trees`, but not `tree`.
 
-## Using your own regex strings
-You can use your own regular expression strings instead of using program-generated regular expression strings by adding a tilde `~` at the start of the tag. The program will not generate a regular expression string to generate and the program will use the data after the tilde as the regular expression.
+These tags automatically add the `^` and `$` metacharacters for start and end position for a tag.
 
-## Example quantifiers
-|example tag|status|
-|-|-|
-|`wildcard*`|valid regex tag, loaded as regex tag|
-|`-wildcard*`|valid regex tag, not loaded|
-|`tag*(_here)`|valid regex tag, loaded as regex tag|
-|`tag_(here)`|invalid regex tag, loaded as absolute tag - the parenthesis quantifier doesn't have the flag|
-|`!()tag_(here)`|valid regex tag, loaded as regex tag|
-|`tag*_(here`|invalid regex tag, not loaded - the parenthesis quantifier is broken|
-|`tag*_\(here`|valid regex tag, loaded as wildcard - the broken parenthesis quantifier is escaped|
-|`!()tag_(here`|invalid regex tag, not loaded - the parenthesis quantifier is broken|
-|`~tag.?here|valid regex tag, loaded as regex tag|
-|`-~tag.?here|valid regex tag, not loaded|
+You can also escape any quantifiers with a backslash `\` char.
 
-Any broken regex tags will display a `InvalidRegexTagException` error due to the loading process checking each wildcard tag before being added to the generated filter.
+## Absolute regex tag
+To define a regular expression tag, you must start the tag with `@{` and end it with `}`.
 
-# Disabling tags
-Disabling tags is as simple as adding a hyphen `-` character to the start of the tag. The tag will still be within the main control hash set, but it will not be loaded; if it is a wildcard it will not be generated.
+An example would be `@{([0-9]+_)?eye(s)?}`, which would be a regular expression to match the following tags: `1_eye`, `2_eyes`, `eye`, and `84734294_eye`.
 
-|tag|status|
-|-|-|
-|`this_tag_is_enabled`|The tag will be loaded.|
-|`-this_tag_is_disabled`|The tag will not be loaded.|
-
-This functionality is added for people who wish to download certain tags but contains a tag within one of the filter lists, that can then be re-enabled after that specific download finishes.
-
-If a regex requires a specific prefix for the tag, the hyphen must still be at the front of the tag to disable it. It cannot be after the prefix, it has to be the first character of the tag. This applies to user-created regex strings as well, the hyphen must be before the tilde to disable that regex tag.
-
-|regex tag|status|
-|-|-|
-|`(this)_regex_tag_is_enabled*`|The tag will be loaded and generated.|
-|`-(this)_regex_tag_is_disabled*`|The tag will not be loaded nor generated.|
-|`(-this)_regex_tag_is_enabled*`|The tag will be loaded and generated, notice the parenthesis quantifier before the hyphen.|
-|`-!()(this)_regex_tag_is_disabled`|The tag will not be loaded and generated, notice the only-parenthesis quantifier after the hyphen.|
-|`!()-(this)_regex_tag_is_enabled`|The tag will be loaded and generated, notice the only-parenthesis quantifier before the hyphen.|
-|`~this.?regex_tag(?!-)_is_enabled|The tag will be loaded.|
-|`-~this.?regex_tag(?!-)_is_disabled)`|The tag will not be loaded.|
+You must specify your own quantifiers and regular expression metacharacters.
 
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
