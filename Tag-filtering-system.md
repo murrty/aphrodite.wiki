@@ -111,6 +111,26 @@ A few examples are:
 `fox wolf -tiger -bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` and `bear` tags.  
 `fox wolf -tiger ~bear ~deer` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag, and contains either `bear` or `deer` tags.
 
+# Global and provider-specific tag filters
+The filtering system includes options to filter out tags globally or per-provider.
+
+When you filter out a tag globally, it will apply to any download that makes use of the tag filter.
+
+When you filter out a tag per-provider, only the tag will be filtered when downloading anything using that provider.
+
+All filters are at the mercy of the dynamic tag filter, though.
+
+# Dynamic tag filtering
+Dynamic tag filtering allows a download to include additional tags to/exclude tags from the graylist, blacklist, and never download list. This basically allows you to have a dynamic filter for the download(s) you include the dynamic tag filter with.
+
+You can enable dynamic tag filtering for `tag` and `pool` downloads (and other non-booru downloaders included with aphrodite that support tagging). When you enable `dynamic filter` for a download, it will show a simple filter form to allow you to include and exclude tags. After you begin the download, the `dynamic filter` option will revert back to `off`. The dynamic filter will only apply for that download.
+
+When you include tags to a download, it will add those tags to filter scanning.
+
+When you exclude tags from a download, it will ignore the tags if they have been caught by the filter the tag is excluded from. The tag must be present in either the global filter or provider filter for this to take any effect.
+
+(Note: regular expressions and absolute tags may clash in this regard)
+
 # Tag filtering form
 The tag filtering form is quite straight forward. Each filter has an option to sort,  with a drop-down showing a menu with extra options.
 
