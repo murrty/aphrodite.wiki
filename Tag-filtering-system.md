@@ -85,7 +85,7 @@ These tags automatically add the `^` and `$` metacharacters for start and end po
 
 You can also escape any quantifiers with a backslash `\` char.
 
-## Absolute regex tag
+## Custom regex tag
 To define your own regular expression, you must start the tag with `@{` and end it with `}`.
 
 An example would be `@{([0-9]+_)?eye(s)?}`, which would be a regular expression to match the following tags: `1_eye`, `2_eyes`, `eye`, and `84734294_eye`.
