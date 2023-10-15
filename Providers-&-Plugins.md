@@ -164,16 +164,16 @@ public sealed class SubObject {
 The default provider interface. It is not used generally for much, but every provider (aside from `ICustomProvider`) implement this interface.
 
 ### Properties
-* `string Name`  
-The name of the provider. This will appear in the log and the drop-down buttons on the main form.
-* `string SiteAccessName`  
-The short and sweet URL to access the booru. An example would be `e621.net`. There is no `https` or subdomains, just the sub domain (if required), domain name, and TLD.
-* `Image Icon`  
-The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.
+|Property signature|Description|
+|-|-|
+|`string Name`|The name of the provider. This will appear in the log and the drop-down buttons on the main form.|
+|`string SiteAccessName`|The short and sweet URL to access the booru. An example would be `e621.net`. There is no `https` or subdomains, just the sub domain (if required), domain name, and TLD.|
+|`System.Drawing.Image Icon`|The `System.Drawing.Image` object to represent the booru. This can be the favicon. If this value is NULL, it will use a grayed-out application icon.|
 
 ### Methods
-* `void GenerateDownloadClientData(HttpClientHeaders)`  
-Occurs when the provider is created on startup. This will generate the base request the downloader will use when downloading data from the booru.
+|Method signature|Description|
+|-|-|
+|`void GenerateDownloadClientData(HttpClientHeaders)`|Occurs when the provider is created on startup. This will generate the base request the downloader will use when downloading data from the booru.|
 
 ## ITagProvider
 The provider that is used for downloading files using tags.
