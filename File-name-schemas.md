@@ -11,13 +11,13 @@ aphrodite supports global and provider-specific schemas, to allow you to specify
 # Supported values
 |Key|Value|
 |-|-|
-|`%md5%` \*\*\*|The MD5 Hash (or equivalent) of the file. If none is added, idk it can be removed or kept. If boorus support in-place updating, this value may be different.|
+|`%hash%` \*\*\*|The MD5 Hash (or equivalent) of the file. If none is added, idk it can be removed or kept. If boorus support in-place updating, this value may be different.|
 |`%id%`|The ID of the post.|
 |`%rating%` \*|The full name of the rating; `explicit`, `questionable`, etc.|
 |`%rating2%` \*|The single-letter of the rating; `e`, `q`, etc.|
 |`%artist%` \*\*|The first value within the artist tags list.|
 |`%ext%` \*\*\*|The extension of the file. If boorus support in-place updating, this value may be different.|
-|`%fav_count%` \*|The favorite count of the post.|
+|`%favcount%` \*|The favorite count of the post.|
 |`%score%` \*|The score (sum) of the post.|
 |`%scoreup%` \*|The upvote score of the post.|
 |`%scoredown%` \*|The downvote score of the post.|
@@ -25,7 +25,7 @@ aphrodite supports global and provider-specific schemas, to allow you to specify
 |Pool-only supported keys||
 |`%poolname%` \*\*\*\*|The name of the pool.|
 |`%poolid%`|The ID of the pool.|
-|`%page%` \*\*\*\*|The page number of the post in the pool.|
+|`%poolpage%` \*\*\*\*|The page number of the post in the pool.|
 
 _\*This value may be different when re-downloading. See the forewarning for information._  
 _\*\*This value should be considered a dynamic value. See the [Artist values](https://github.com/murrty/aphrodite/wiki/File-name-schemas#artist-values) section below._  
