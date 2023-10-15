@@ -10,10 +10,12 @@ Providers also have the option to create their own userscript for the booru of t
 All providers are required to have a valid GUID associated with it, and that it is a unique GUID. GUIDs are used to identify providers, and if the GUID is invalid or not present, the provider will not be loaded.
 
 The following GUIDs are not allowed to be used:
-* `0fb5a737-ea09-4615-8048-0dc2bacede18` -> aphrodites GUID. Defers to the internal e621 provider.
-* `00000000-0000-0000-0000-000000000000` -> The default GUID. Defers to the default provider selected by the user.
-* `00000000-0000-0000-0000-000000000001` -> The internal InkBunny GUID.
-* `00000000-0000-0000-0000-000000000002` -> The internal Pixiv GUID.
+|GUID|Reason, optional other remarks|
+|-|-|
+|`0fb5a737-ea09-4615-8048-0dc2bacede18`| aphrodites GUID. It will reference the internal e621 provider.|
+|`00000000-0000-0000-0000-000000000000`|The default GUID. Defers to the default provider selected by the user.|
+|`00000000-0000-0000-0000-000000000001`|The internal InkBunny GUID.|
+|`00000000-0000-0000-0000-000000000002`|The internal Pixiv GUID.|
 
 _Although the internal e621 providers can be used as a reference for what you should do, do NOT use it as a copy/paste for your own provider. Each booru may be unique or require different things._
 
@@ -27,78 +29,88 @@ Currently, `json.net` is used for serializing and deserializing. Your classes ma
 ## Serializing, Deserializing, and other overrides.
 Most objects you use may support pre-serializing and post-deserialized methods.
 
-* `Post` objects support `PostDeserialized()` and `PostSerializing`.
-* `Pool` objects support `PoolDeserialized()` and `PoolSerializing`.
-* `PostParent` objects support `ParentDeserialized()`.
-* `PoolParent` objects support `ParentDeserialized()`.
+|Abstract class|Supported methods|
+|-|-|
+|`Post`|`PostDeserialized()`, `PostSerializing()`|
+|`Pool`|`PoolDeserialized()`, `PoolSeriaizling()`|
+|`PostParent`, `PoolParent`|`ParentDeserialized()`|
 
 `Post` objects have additional and HIGHLY recommended overrides you should take advantage of:
 
 `OVERRIDE_EQUALS_AND_GETHASHCODE_METHOD_FOR_MOST_COMPATIBILITY()` is an abstract `void` that does nothing internally but warns the developer that `Equals(object)` and `GetHashCode()` methods should be overridden for highest compatibility with the program.
-
-* `Equals(object)` -> You should check if the `object` is your `Post` object and that the `PostProperty.PostId` is equal-to the current posts' `PostId`.
-* `GetHashCode()` -> You should return the `PostId` of the current post as a hashcode. A simple `(int)PostId` cast is sufficient enough.
+|||
+|-|-|
+|`Equals(object)`|You should check if the `object` is your `Post` object and that the `PostProperty.PostId` is equal-to the current posts' `PostId`.|
+|`GetHashCode()`|You should return the `PostId` of the current post as a hashcode. A simple `(int)PostId` cast is sufficient enough.|
 
 ## ApiFormatAttribute
 Your provider class must include this attribute for it to load. It lets you define specific values in regards to the API.
 
-* `ApiFormat Value` -> Required, the format of the API. It can be either `ApiFormat.JSON` or `ApiFormat.XML`.
-* `Type PostType` -> Conditionally required, the `typeof` the class that inherits `aphrodite.Post` which contains API data tied to your booru.
-* `Type PostParentType` -> Conditionally required, the `typeof` the class that inherits `aphrodite.PostParent` which contains a property pointing to an instance of the `PostType`.
-
-`PostType` is required if you do not use a generic `IProvider` interface to identify your provider class.  
-`PostParentType` is required if you do not use a generic `IProvider` interface to identify your provider class AND your `PostType` is nested within another object.
+|Constructor|Required|Remarks|
+|-|-|-|
+|`ApiFormat` `Value`|Yes|The format of the API. It can be either `ApiFormat.JSON` or `ApiFormat.XML`.|
+|`Type` `PostType`|Conditional|The `typeof` the class that inherits `aphrodite.Post` which contains API data tied to your booru. Only required if you do not have a generic `IProvider`.|
+|`Type` `PostParentType`|Conditional|The `typeof` the class that inherits `aphrodite.PostParent` which contains a property pointing to an instance of the `PostType`. Only required if you do not have a generic `IProvider`.|
 
 It includes the following optional parameters:
 
-* `ApiHashType HashType` -> The type of hash used by the provider, which may be used to scan files after download. (May not be used)  
-* `int StartingPageIndex` -> The page index number that the first page of your booru starts with. It can be `0`, `1`, or a number affected by * `PageIndexOffset`.
-* `int PageIndexOffset` -> The offset for the page numbers. For most boorus, this value is `1`, but for boorus that have a weird way of using pages, this will alleviate those troubles.
-* `int PostsPerPage` -> The amount of posts that are on each page. This value helps determine how many posts are expected per page so the parser knows when to stop parsing. This value is set to `50` by default, but you will need to set a proper value.
-* `bool AllowPreQueueDownloads` -> Whether the `pre-queue downloads` setting is allowed to be used with your booru. Some boorus may close connections that do not get used for a period of time. This is set to `false` by default, and the value is not respected if the user does not enable `pre-queue downloads`.
-* `string? DateTimeFormat` -> The Date/Time format used by the booru. You can leave it as `null` to allow `json.net` to handle any `DateTime(Offset)` values.
+|Parameter|Description|
+|-|-|
+|`ApiHashType` `HashType`|The type of hash used by the provider, which may be used to scan files after download. (May not be used)|
+|`int` `StartingPageIndex`|The page index number that the first page of your booru starts with. It can be `0`, `1`, or a number affected by `PageIndexOffset`.|
+|`int` `PageIndexOffset`|The offset for the page numbers. For most boorus, this value is `1`, but for boorus that have a weird way of using pages, this will alleviate those troubles.|
+|`int` `PostsPerPage`|The amount of posts that are on each page. This value helps determine how many posts are expected per page so the parser knows when to stop parsing. This value is set to `50` by default, but you will need to set a proper value.|
+|`bool` `AllowPreQueueDownloads`|Whether the `pre-queue downloads` setting is allowed to be used with your booru. Some boorus may close connections that do not get used for a period of time. This is set to `false` by default, and the value is not respected if the user does not enable `pre-queue downloads`.|
+|`string?` `DateTimeFormat`|The Date/Time format used by the booru. You can leave it as `null` to allow `json.net` to handle any `DateTime(Offset)` values.|
 
 ### Posts & PostPropertyAttribute
 The `PostPropertyAttribute` is used to find Properties within your `Post` class. This attribute is first-come first-serve, whichever property that has a `PostProperty` first will be the property that is for that value. There are some require properties for this attribute or the provider will not function. Any value marked with a `!` is required, any value marked with `?` is a conditional requirement.
 
-* `ArtistTagsArray` -> A `string[]` that contains string-values of artist(s) for that post.
-* `Author` -> A `string` of the ID or Username of the person who uploaded the post.
-* `FavoriteCount` -> An `int?` of the amount of favorites on the post.
-* ! `FileExtension` -> A `string` of the extension of the file. This will be trimmed before being used.
-* `FileHash` -> A `string` of the has of the file, MD5, SHA1, etc...
-* `FileSize` -> A `long` of the size of the file (in bytes). If your booru does not support it, you can just return 0.
-* ? `FileUrl` -> A `string` of the URL to download the file. This is required if `CanBeDownloaded` is `true`.
-* ! `PostId` -> A `uint` of the ID of the post.
-* ! `Rating` -> A `string` of the rating of the post. This should follow suit for the booru provided. DanBooru providers return "e" or "explicit", "q" or "questionable", and "s" or "safe". Philomena providers return "e" or "explicit", "m" or "mature", "q" or "questionable", "su" or "suggestive", and "s" or "safe". Any booru that breaks tradition must be handled in it's own provider class to correct the changes.
-* `Score` -> A `int?` of the total score for the post.
-* `ScoreUp` -> A `int?` of the total positive score for the post.
-* `ScoreDown` -> A `int?` of the total negative score for the post.
-* `UpdateTime` -> An object that represents the last update time for the post. This is used for updating post information locally. If this value does not exist, the information will always be updated.
-* ? `AllTagsArray` -> A `string[]` of all the tags for the post. This is required for `PostScanner` providers, and is optional for other providers, but it is HIGHLY recommended to have.
-* ! `CanBeDownloaded` -> a `bool` determining whether a post is downloadable or not. If a booru has a `deleted` flag or similar, you may point to that -- but if a booru "fake" deletes (marks as deleted but the file is still accessible), then you may choose to circumvent the flag.
-* ? `Post` -> A `aphrodite.Post` or `aphrodite.Post[]` that represents the post object or array within a post parent object. See #PostParent for information on when to use this.
+|Value|Type|Required|Description|
+|-|-|-|-|
+|`ArtistTagsArray`|`string[]`|No|Contains string-values of artist(s) for that post.|
+|`Author`|`string`|No|The ID or Username of the person who uploaded the post.|
+|`FavoriteCount`|`int`|No|The amount of favorites on the post.|
+|`FileExtension`|`string`|Yes|The extension of the file. This will be trimmed before being used.|
+`FileHash`|`string`|No|The hash of the file, MD5, SHA1, etc...|
+`FileSize`|`long`|No|The size of the file (in bytes). If your booru does not support it, you can just return 0.|
+`FileUrl`|`string`|Conditional|The URL to download the file. This is required if `CanBeDownloaded` is `true`.|
+`PostId`|`uint`|Yes|The ID of the post.|
+`Rating`|`string`|Yes|The rating of the post. This should follow suit for the booru provided. DanBooru providers return "e" or "explicit", "q" or "questionable", and "s" or "safe". Philomena providers return "e" or "explicit", "m" or "mature", "q" or "questionable", "su" or "suggestive", and "s" or "safe". Any booru that breaks tradition must be handled in it's own provider class to correct the changes.|
+`Score`|`int`|No|The total score for the post.|
+`ScoreUp`|`int`|No|The total positive score for the post.|
+`ScoreDown`|`int`|No|The total negative score for the post.|
+`UpdateTime`|`object` (`DateTime[Offset]` recommended)|No|The last update time for the post. This is used for updating post information locally. If this value does not exist, the information will always be updated.|
+`AllTagsArray`|`string[]`|Conditional, highly recommended|All of the tags for the post. This is required for `PostScanner` providers, and is optional for other providers, but it is HIGHLY recommended to have.|
+`CanBeDownloaded`|`bool`|Yes|Whether a post is downloadable or not. If a booru has a `deleted` flag or similar, you may point to that -- but if a booru "fake" deletes (marks as deleted but the file is still accessible), then you may choose to circumvent the flag.|
+`Post`|`aphrodite.Post` or `aphrodite.Post[]`|Conditional|The post object or array within a post parent object. See #PostParent for information on when to use this.|
 
 This object can be used for `ITagProvider, `IPoolProvider`, and `IImageProvider` as your provider is expected to only provider service to one booru.
 
 ### Pools, PoolFormatAttribute, and PoolPropertyAttribute
 `IPoolProvider` classes require a class-specific attribute `PoolFormatAttribute` which will determine if the pool requires multiple API downloads to parse.
 
-* `PoolFormat Value` -> What format the pool is designated as, see the next list for values.
-* `Type PoolType` -> Conditionally required, the `typeof` the class that inherits `aphrodite.Pool` which contains API data tied to your booru.
-* `Type PostParentType` -> Conditionally required, the `typeof` the class that inherits `aphrodite.PoolParent` which contains a property pointing to an instance of the `PoolType`.
+|Constructor|Required|Remarks|
+|-|-|-|
+|`PoolFormat` `Value`|Yes|What format the pool is designated as, see the next list for values.|
+|`Type` `PoolType`|Conditional|The `typeof` the class that inherits `aphrodite.Pool` which contains API data tied to your booru. Only required if you do not have a generic `IProvider`.|
+|`Type` `PoolParentType`|Conditional|The `typeof` the class that inherits `aphrodite.PoolParent` which contains a property pointing to an instance of the `PoolType`. Only required if you do not have a generic `IProvider`.|
 
-The `PoolFormat` values accepted are:
-* `SingleParse` -> The pool has all required post data within the pool API data.
-* `MultiParse` -> The pool needs to download more API pages to parse the posts within the pool.
+|PoolFormat value|Explanation|
+|-|-|
+|`PoolFormat.SingleParse`|The pool has all required post data within the pool API data.|
+|`PoolFormat.MultiParse`|The pool needs to download more API pages to parse the posts within the pool.|
 
 The `PoolPropertyAttribute` is for Properties in the `Pool` class, akin to the `PostPropertyAttribute`.
 
-* ! `Name` -> The `string` name of the pool.
-* ? `Posts` -> The `Post[]` of all the posts within the pool. Required if `PoolFormatAttribute.Value` is set to `PoolFormat.SingleParse`
-* ! `Deleted` -> The `bool` of whether the pool was deleted. Some boorus may delete pools but not the files, so this should be used per-booru. Do your research.
-* ! `OrderedPostIds` -> The `uint[]` of the post IDs in chronological order. If your booru does not have this, then `Posts` may already be ordered, in which case, just create a `uint[]` when the post is deserialized.
-* ! `PageCount` -> The `int` of the amount of posts within the pool, in total. If this is wrong, it may affect `PoolFormat.MultiParse` boorus.
-* `UpdateTime` -> An object that represents the last update time for the pool. This is used for updating pool information locally. If this value does not exist, the information will always be updated.
+|Value|Type|Required|Description|
+|-|-|-|-|
+|`Name`|`string`|Yes|The `string` name of the pool.|
+|`Posts`|`aphrodite.Post[]`|Conditional|The `Post[]` of all the posts within the pool. Required if `PoolFormatAttribute.Value` is set to `PoolFormat.SingleParse`.|
+|`Deleted`|`bool`|Yes|Whether the pool was deleted. Some boorus may delete pools but not the files, so this should be used per-booru. Do your research.|
+|`OrderedPostIds`|`uint[]`|Yes|The post IDs in chronological order. If your booru does not have this, then `Posts` may already be ordered, in which case, just create a `uint[]` when the post is deserialized.|
+|`PageCount`|`int`|Yes|The amount of posts within the pool, in total. If this is wrong, it may affect `PoolFormat.MultiParse` boorus.|
+|`UpdateTime|`object` (`DateTime[Offset]` recommended)|No|An object that represents the last update time for the pool. This is used for updating pool information locally. If this value does not exist, the information will always be updated.|
 
 ### PostParent
 Some boorus may have a "special" way of returning API data, in which it gives you an object of an array of posts instead of just an array of posts. This is annoying but easily handled.
