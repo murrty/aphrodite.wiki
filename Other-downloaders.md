@@ -3,6 +3,8 @@ Aphrodite supports a few extra downloaders. If extra details are available, they
 # InkBunny
 GUID `00000000-0000-0000-0000000000000001`
 
+InkBunny requires authentication. You can either login with a guest account or get a session id for your account in the settings. The session id is encrypted and saved to the ini file so it may be re-used.
+
 Supports downloading for:
 
 * Search (Keywords, Artists gallery, Users favorites)
@@ -11,6 +13,8 @@ Supports downloading for:
 
 # Imgur
 Supports downloading for:
+
+Imgur requires authentication. You must login to your account and add an application tied to your account in the settings, and retrieve the client id for aphrodite. The client id is encrypted and saved to the ini file so it may be reused.
 
 * Albums
 
@@ -29,7 +33,7 @@ When downloading from a mastodon instance, you will need to specify a user AND a
 
 You can also specify an 'absolute' account (in which the username given is as-is, and no prompt may occur) by prefixing the username with the at-sign `@` (such as, `@user@example.com` -- it will only look for an account with the username `user` on the mastodon instance `example.com`). If the account username is wrong, it will not prompt you for an account and it will display an error.
 
-You may be required to supply an authentication key. You can generate one from that instance using your own account. Authentication keys will be encrypted and saved to the ini file so they may be re-used with the same instance if downloading is done on that instance once again.
+Mastodon may require authentication. You can generate one from that instance using your own account. You have the option to save the authorization tokens you supply, if you desire, and if so will be encrypted and saved to the ini file so they may be re-used.
 
 Supports downloading for:
 
