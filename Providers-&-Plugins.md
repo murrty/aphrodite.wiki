@@ -363,6 +363,11 @@ It also includes a couple events:
 
 The events are tailored specifically to WinForms, so `DownloadProgressChanged` won't absolutely destroy the UI thread when called, but it will stress it a little bit.
 
+#### frmCookies
+This is a form that allows the user to modify the cookies your provider may require. A lot of sites require some cookies for authentication, or for bypassing cloudflare (if the network connection through aphrodite is the same for your browser, ie proxy, ip, etc). The form is very basic, with simple editing for cookies.
+
+You have 2 ctor methods of using the form; `frmCookies(System.Drawing.Image)` and `frmCookies(System.Drawing.Image, System.Net.Cookie[])`. The first one requires just an image to display on the provider box. The second one requires the image as well as an array of cookies to present to the user, either saved or as a placeholder. The user will require the `name`, `value`, and `domain` values to be written.
+
 #### aphrodite.Ini
 This will allow you to access the `aphrodite.ini` file associated with aphrodite.
 
