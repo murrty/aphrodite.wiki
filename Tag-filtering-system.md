@@ -100,7 +100,7 @@ If any tags contain condition keys used by the filter, you can append a '\' back
 * Filter  
 These are tags that have to be included in the tag list for it to be subject to filtering.
 
-* Filter-Once
+* Filter-Once  
 These are tags that can appear one-or-more in the tag list for it to be subject to filtering. Tags that are in the `filter-once` condition must include a `~` tilde character before the tag. An example tag would be `~fox`.
 
 * Unless  
@@ -111,14 +111,29 @@ These are tags that a tag list must have ONE instance of in order to not be filt
 
 A few examples are:
 
-`fox wolf` -> Posts with the `fox` and `wolf` tags will be filtered.  
-`fox wolf -tiger` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag.  
-`fox wolf -~tiger ~-bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains either `tiger` or `bear` tags.  
-`fox wolf -tiger -bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` and `bear` tags.  
-`fox wolf -tiger ~-bear -~deer` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag, and contains either `bear` or `deer` tags.  
-`fox wolf ~tiger ~bear` -> Posts with the tags `fox` and `wolf` will be filtered if the post also contains either `tiger` or `bear`.  
-`fox wolf ~tiger ~bear -lion -otter` -> Posts with the tags `fox` and `wolf`, and either `tiger` or `bear`, will be filtered, unless the post also contains the `lion` tag and `otter` tag.  
-`fox wolf ~tiger ~bear -lion -otter -~panda -~mouse` -> Posts with the tags `fox` and `wolf`, and either `tiger` or `bear`, will be filtered, unless the post also contains the `lion` and `otter` tags, and contains either the `panda` or `mouse` tags as well.
+* `fox wolf`  
+Posts with the `fox` and `wolf` tags will be filtered.  
+
+* `fox wolf -tiger`  
+Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag.  
+
+* `fox wolf -~tiger ~-bear`  
+Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains either `tiger` or `bear` tags.  
+
+* `fox wolf -tiger -bear`  
+Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` and `bear` tags.  
+
+* `fox wolf -tiger ~-bear -~deer`  
+Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag, and contains either `bear` or `deer` tags.  
+
+* `fox wolf ~tiger ~bear`  
+Posts with the tags `fox` and `wolf` will be filtered if the post also contains either `tiger` or `bear`.  
+
+* `fox wolf ~tiger ~bear -lion -otter`  
+Posts with the tags `fox` and `wolf` and either `tiger` or `bear` will be filtered, unless the post also contains the `lion` tag and `otter` tag.
+  
+* `fox wolf ~tiger ~bear -lion -otter -~panda -~mouse`  
+Posts with the tags `fox` and `wolf` and either `tiger` or `bear` will be filtered, unless the post also contains the `lion` and `otter` tags and contains either the `panda` or `mouse` tags as well.
 
 # Global and provider-specific tag filters
 The filtering system includes options to filter out tags globally or per-provider.
