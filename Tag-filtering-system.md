@@ -111,7 +111,7 @@ These are tags that a tag list must have ONE instance of in order to not be filt
 
 A few examples are:
 
-`fox wolf` -> Posts with the `fox` and `wolf` tags will be filtered.
+`fox wolf` -> Posts with the `fox` and `wolf` tags will be filtered.  
 `fox wolf -tiger` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag.  
 `fox wolf -~tiger ~-bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains either `tiger` or `bear` tags.  
 `fox wolf -tiger -bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` and `bear` tags.  
