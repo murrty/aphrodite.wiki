@@ -93,23 +93,32 @@ An example would be `@{([0-9]+_)?eye(s)?}`, which would be a regular expression 
 You must specify your own quantifiers and regular expression metacharacters.
 
 # Conditional tags
-These are tags that are conditionally triggered. It can include absolute tags AND wildcard tags. A tag is known by conditional if the tag line has a space ` ` in it. There are 3 types of conditional types, `Filter`, `Unless`, and `Unless-once`.
+These are tags that are conditionally triggered. It can include absolute tags AND wildcard tags. A tag is known by conditional if the tag line has a space ` ` in it. There are 3 types of conditional types, `Filter`, 'Filter-Once', `Unless`, and `Unless-once`. It also contains extended rating filtering for posts.
+
+If any tags contain condition keys used by the filter, you can append a '\' backslash before the key to escape it for the tag to be used as it is with the key. Backslashes do not need to be escaped, as it checks for the key after the backslash.
 
 * Filter  
 These are tags that have to be included in the tag list for it to be subject to filtering.
 
+* Filter-Once
+These are tags that can appear one-or-more in the tag list for it to be subject to filtering. Tags that are in the 'filter-once' condition must include a '~' tilde character before the tag. An example tag would be '~fox'.
+
 * Unless  
-These are tags that a tag list must have in order to not be filtered. If there are multiple `unless` tags, then they all must be present in order for the post to not be filtered. Tags that are in the `unless` condition must include the `-` hyphen, subtract, dash, or whatever you call it char before the tag.
+These are tags that a tag list must have in order to not be filtered. If there are multiple `unless` tags, then they all must be present in order for the post to not be filtered. Tags that are in the `unless` condition must include the `-` hyphen, subtract, dash, or whatever you call it char before the tag. An example tag would be '-wolf'.
 
 * Unless-Once  
-These are tags that a tag list must have ONE instance of in order to not be filtered. If there are multiple `unless-once` tags, then any one of the tags may be present in order for the post to not be filtered. Tags that are in the `unless-once` condition must include the `~` tilde char before the tag.
+These are tags that a tag list must have ONE instance of in order to not be filtered. If there are multiple `unless-once` tags, then any one of the tags may be present in order for the post to not be filtered. Tags that are in the `unless-once` condition must include both the `~` tilde char and the '-' hyphen char (in any order) before the tag. An example tag would be '-~bear' or '~-bear'.
 
 A few examples are:
 
+`fox wolf` -> Posts with the `fox` and `wolf` tags will be filtered.
 `fox wolf -tiger` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag.  
-`fox wolf ~tiger ~bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains either `tiger` or `bear` tags.  
+`fox wolf -~tiger ~-bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains either `tiger` or `bear` tags.  
 `fox wolf -tiger -bear` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` and `bear` tags.  
-`fox wolf -tiger ~bear ~deer` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag, and contains either `bear` or `deer` tags.
+`fox wolf -tiger ~-bear -~deer` -> Posts with the tags `fox` and `wolf` will be filtered, unless the post also contains the `tiger` tag, and contains either `bear` or `deer` tags.  
+`fox wolf ~tiger ~bear` -> Posts with the tags `fox` and `wolf` will be filtered if the post also contains either `tiger` or `bear`.  
+`fox wolf ~tiger ~bear -lion -otter` -> Posts with the tags `fox` and `wolf`, and either `tiger` or `bear`, will be filtered, unless the post also contains the `lion` tag and `otter` tag.  
+`fox wolf ~tiger ~bear -lion -otter -~panda -~mouse` -> Posts with the tags `fox` and `wolf`, and either `tiger` or `bear`, will be filtered, unless the post also contains the `lion` and `otter` tags, and contains either the `panda` or `mouse` tags as well.
 
 # Global and provider-specific tag filters
 The filtering system includes options to filter out tags globally or per-provider.
