@@ -101,13 +101,13 @@ If any tags contain condition keys used by the filter, you can append a '\' back
 These are tags that have to be included in the tag list for it to be subject to filtering.
 
 * Filter-Once
-These are tags that can appear one-or-more in the tag list for it to be subject to filtering. Tags that are in the 'filter-once' condition must include a '~' tilde character before the tag. An example tag would be '~fox'.
+These are tags that can appear one-or-more in the tag list for it to be subject to filtering. Tags that are in the `filter-once` condition must include a `~` tilde character before the tag. An example tag would be `~fox`.
 
 * Unless  
-These are tags that a tag list must have in order to not be filtered. If there are multiple `unless` tags, then they all must be present in order for the post to not be filtered. Tags that are in the `unless` condition must include the `-` hyphen, subtract, dash, or whatever you call it char before the tag. An example tag would be '-wolf'.
+These are tags that a tag list must have in order to not be filtered. If there are multiple `unless` tags, then they all must be present in order for the post to not be filtered. Tags that are in the `unless` condition must include the `-` hyphen, subtract, dash, or whatever you call it char before the tag. An example tag would be `-wolf`.
 
 * Unless-Once  
-These are tags that a tag list must have ONE instance of in order to not be filtered. If there are multiple `unless-once` tags, then any one of the tags may be present in order for the post to not be filtered. Tags that are in the `unless-once` condition must include both the `~` tilde char and the '-' hyphen char (in any order) before the tag. An example tag would be '-~bear' or '~-bear'.
+These are tags that a tag list must have ONE instance of in order to not be filtered. If there are multiple `unless-once` tags, then any one of the tags may be present in order for the post to not be filtered. Tags that are in the `unless-once` condition must include both the `~` tilde char and the `-` hyphen char (in any order) before the tag. An example tag would be `-~bear` or `~-bear`.
 
 A few examples are:
 
