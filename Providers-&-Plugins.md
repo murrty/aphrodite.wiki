@@ -174,6 +174,7 @@ The default provider interface. It is not used generally for much, but every pro
 |Method signature|Description|
 |-|-|
 |`void GenerateDownloadClientData(HttpClientHeaders)`|Occurs when the provider is created on startup. This will generate the base request the downloader will use when downloading data from the booru.|
+|`void Dispose`|Occurs when the provider gets reloaded when the library file gets replaced while the application is running. You should dispose of anything your provider may use, other than the `Icon` property which will be disposed of by the application.|
 
 ## ITagProvider
 The provider that is used for downloading files using tags.
