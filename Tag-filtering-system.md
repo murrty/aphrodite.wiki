@@ -44,7 +44,7 @@ Images will always download any files that are designated as never-download, and
 ## Undesired tags
 The undesired tags list was added as a makeshift filter for scanning `artist` tags. Currently, e621 has tags that are not artist tags, such as `sound_warning`, that will appear in the `artists` tag list when it could be its own category, or even in the meta list. This list does not do any filtering for the file itself, unless an option to separate the file into the artists folder is an enabled option.
 
-Hardcoded undesired tags are written into the program:
+Hard-coded undesired tags are written into the program:
 
 * `ai_generated`
 * `ai_generated_audio`
@@ -81,7 +81,7 @@ Some extended options for the standard wildcard can be applied:
 
 You can add the optional quantifier to any other quantifier, for example, `(#_)tree(s)` will match `3_trees`, `1_tree`, and `384539_trees`, but not `tree`.
 
-These tags automatically add the `^` and `$` metacharacters for start and end position for a tag.
+These tags automatically add the `^` and `$` meta-characters for start and end position for a tag.
 
 You can also escape any quantifiers with a backslash `\` char.
 
@@ -90,10 +90,10 @@ To define your own regular expression, you must start the tag with `@{` and end 
 
 An example would be `@{([0-9]+_)?eye(s)?}`, which would be a regular expression to match the following tags: `1_eye`, `2_eyes`, `eye`, and `84734294_eye`.
 
-You must specify your own quantifiers and regular expression metacharacters.
+You must specify your own quantifiers and regular expression meta-characters.
 
 # Conditional tags
-These are tags that are conditionally triggered. It can include absolute tags AND wildcard tags. A tag is known by conditional if the tag line has a space ` ` in it. There are 3 types of conditional types, `Filter`, 'Filter-Once', `Unless`, and `Unless-once`. It also contains extended rating filtering for posts.
+These are tags that are conditionally triggered. It can include absolute tags AND wildcard tags. A tag is known by conditional if the tag line has a space ` ` in it. There are 3 types of conditional types, `Filter`, 'Filter-Once', `Unless`, and `Unless-once`. It also contains extended rating filtering for posts `Filter-Rating` and `Allow-Rating`, however, you cannot have filters for ratings only, since the per-download options for ratings would be redundant in that case.
 
 If any tags contain condition keys used by the filter, you can append a '\' backslash before the key to escape it for the tag to be used as it is with the key. Backslashes do not need to be escaped, as it checks for the key after the backslash.
 
@@ -108,6 +108,12 @@ These are tags that a tag list must have in order to not be filtered. If there a
 
 * Unless-Once  
 These are tags that a tag list must have ONE instance of in order to not be filtered. If there are multiple `unless-once` tags, then any one of the tags may be present in order for the post to not be filtered. Tags that are in the `unless-once` condition must include both the `~` tilde char and the `-` hyphen char (in any order) before the tag. An example tag would be `-~bear` or `~-bear`.
+
+* Filter-Rating
+These are ratings that are not allowed to be present on the post, but the filter cannot only have rating conditions. This is additive, as in, multiple ratings can be filtered out of a single conditional tag. You can use `explicit`, `mature`, `questionable`, `suggestive`, and `safe` as valid keys. An example would be `rating:e`, `rating:explicit`, `rating:q`. This is mutually exclusive with `Allowed-Rating`, as in, you can only have one or the other.
+
+* Allowed-Rating
+These are ratings that the post must have to not be filtered, but the filter cannot only have rating conditions. Like `Filter-Rating`, this is additive. You can use `explicit`, `mature`, `questionable`, `suggestive`, and `safe` as valid keys. An example would be `-rating:s`, `-rating:safe`. This is mutually exclusive with `Filter-Rating`, as in, you can only have one or the other.
 
 A few examples are:
 
@@ -134,6 +140,12 @@ Posts with the tags `fox` and `wolf` and either `tiger` or `bear` will be filter
   
 * `fox wolf ~tiger ~bear -lion -otter -~panda -~mouse`  
 Posts with the tags `fox` and `wolf` and either `tiger` or `bear` will be filtered, unless the post also contains the `lion` and `otter` tags and contains either the `panda` or `mouse` tags as well.
+
+* `fox wolf rating:s`  
+Posts with the tags `fox` and `wolf` will be filtered if the post has a `safe` rating.
+
+* `fox wolf -rating:e`  
+Posts with the tags `fox` and `wolf` will be filtered unless the post has an `explicit` rating.
 
 # Global and provider-specific tag filters
 The filtering system includes options to filter out tags globally or per-provider.
@@ -182,7 +194,7 @@ Resets the tag filter list, by removing all tags.
 Tag filters that get modified through an argument while a instance of aphrodite is running will **not** update the filter used by that instance. Be sure to restart the application to re-apply the tags.
 
 # Tag scanner (posts filtered tags checker)
-This function is available for any participating providers that implement a ITagScannerProvider instance. The provider is only tasked with returning a tag array with all the tags available on the post, and aphrodite will scan it and display the filtered tags in their respective filter list. It is very useful for people with large filtered tag lists.
+This function is available for any participating providers that implement a `ITagScannerProvider` instance. The provider is only tasked with returning a tag array with all the tags available on the post, and aphrodite will scan it and display the filtered tags in their respective filter list. It is very useful for people with large filtered tag lists.
 
 For more information about implementing, check the [Providers & Plugins](https://github.com/murrty/aphrodite/wiki/Providers-&-Plugins#itagscannerprovider) page.
 ***
