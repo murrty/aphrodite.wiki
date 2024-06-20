@@ -342,10 +342,18 @@ This is sub custom provider that the `ICustomProvider` can handle, if you desire
 ### Helpers for custom providers
 When using a custom provider, you have access to a few helpful tools aphrodite provides:
 
+#### Notifications
+This will give you a few options for sending notifications to the user. These notifications always appear on the bottom-right of the users' primary screen and are logged when sent to the user. Notifications should only be displayed for when actions start, error, or finish, and should not be used frequently. You can also send an image along to be displayed in a 32x32 picture box, if you desire to show the image of your provider. The header can be customized, but it's best to leave it alone. It has the following methods available:
+
+* `void ShowNotification(string)`
+* `void ShowNotification(string, string)`
+* `void ShowNotification(string, Image?)`
+* `void ShowNotification(string, string, image?)`
+
 #### aphrodite.HttpClient
 This is a IDisposable class that allows you to access the HttpClient that aphrodite uses, with proxy, throttling, and other tooling that aphrodite uses. Please ALWAYS dispose of the `aphrodite.HttpClient` when you are not using it (opposed to `System.Net.Http.HttpClient`; I know, confusing because `System.Net.Http.HttpClient` should live as long as the application, but HttpClient can't make major changes without it being re-created. And also, it allows downloads that requires the `HttpClient` to remain alive until unneeded. I actually prefer it this way.), as not disposing it will not properly destroy the handle to the internal `HttpClient` making it live indefinitely.
 
-When using a user-agent, you can set your own (if your provider needs to spoof user-agents), but by default uses `aphrodite-custom-provider/{Version} (DotNETFW 4.7.2)`.
+When using a user-agent, you can set your own (if your provider needs to spoof user-agents), but by default uses `aphrodite-custom-provider/{Version} (CLR Version)`.
 
 It's NOT a complete drop-in replacement to `System.Net.Http.HttpClient`, but it does make doing certain things easier. It has the following methods available:
 
